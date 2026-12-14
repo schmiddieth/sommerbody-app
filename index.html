@@ -1228,14 +1228,19 @@ const MEALS_V3 = {
   reis: { name: "Reis-Topf", kcal: 1130, p: 46 }
 };
 const MEAL_HIST = [[MEAL_V2, MEALS_V1], [MEAL_V3A, MEALS_V2], [MEAL_V3, MEALS_V3A], [MEAL_V4, MEALS_V3]];
-const MEAL_IDS = ["topf", "quinoa", "pasta", "reis", "gnocchi"];
+const MEAL_IDS = ["topf", "quinoa", "pasta", "reis", "gnocchi", "leber"];
 /* Wählbar beim Eintragen und als Standard (seit 29.10.2026; der Standard-Topf bleibt nur für alte Tage).
-   Neue Mahlzeit: Eintrag in MEALS (name, short = Knopf, full, portions, typ, time, kcal, p, kh, f, bs, keeps, ing, steps, tips) und die id hier anhängen. */
-const MEAL_PICK = ["quinoa", "reis", "pasta", "gnocchi"];
+   Neue Mahlzeit: Eintrag in MEALS (name, short = Knopf, full, portions, typ, time, kcal, p, kh, f, bs, keeps, ing, steps, tips;
+   optional unit = [Einzahl, Mehrzahl] statt «Box/Boxen» und weigh = Hinweis zum Abwiegen) und die id hier anhängen.
+   Ab 5 Mahlzeiten stehen die Knöpfe in zwei Reihen (pickGrid/pickSpan). Seit 14.12.2026: Leber-Pasta (Dimitris Wunsch). */
+const MEAL_PICK = ["quinoa", "reis", "pasta", "gnocchi", "leber"];
+/* Mehr als 4 Knöpfe passen bei 320 px nicht in eine Reihe: 6-Spalten-Raster, oben 3, darunter der Rest (bei 5: 3 + 2) */
+function pickGrid(n) { return n > 4 ? "display:grid;grid-template-columns:repeat(6,1fr);" : ""; }
+function pickSpan(i, n) { return n > 4 ? "grid-column:span " + (i < 3 ? 2 : 6 / Math.min(n - 3, 3)) + ";" : ""; }
 const MEALS = {
   topf: { name: "Standard-Topf", short: "Topf", full: "Standard-Topf mit Linsen, Bohnen, Reis & Hack", portions: 3, typ: "warm", time: "35 Min" },
   quinoa: { name: "Quinoa-Box", short: "Quinoa", full: "Zitronen-Quinoa-Salat mit Poulet, Edamame & Ziegenkäse", portions: 6, typ: "kalt", time: "40 Min, davon 20 passiv",
-    kcal: 825, p: 51, kh: 107, f: 21, bs: 15, keeps: "4 Tage im Kühlschrank · Box 5–6 ohne Gurke einfrieren",
+    kcal: 825, p: 51, kh: 107, f: 21, bs: 15, keeps: "4 Tage im Kühlschrank · Box 5–6 ohne Gurke einfrieren", weigh: "Quinoa roh gewogen.",
     ing: ["900 g Quinoa (roh) · 1.8 L Wasser · 2 TL Bouillon-Pulver", "500 g Pouletbrust (roh)", "400 g Edamame, geschält (TK)", "65 g Ziegenkäse",
       "3 Peperoni · 1 Gurke", "Dressing: 25 g Olivenöl · Saft von 1½ Zitronen · 1 TL Senf · 1 Knoblauchzehe · 1 TL Kreuzkümmel", "1 TL Paprika edelsüss · Salz · Pfeffer"],
     steps: ["Ofen auf 200 °C. Quinoa im feinen Sieb spülen, bis es nicht mehr schäumt (sonst bitter).", "Quinoa mit Wasser und Bouillon im grössten Topf aufkochen, zugedeckt 15 Min köcheln, 5 Min ziehen lassen. Auf einem grossen Blech (oder zwei) auskühlen.",
@@ -1243,12 +1248,12 @@ const MEALS = {
       "Peperoni und Gurke würfeln. Dressing verquirlen.", "Alles mischen und auf 6 Boxen verteilen, Ziegenkäse drüberbröseln.", "Innert 1 h in den Kühlschrank. Box 5 und 6 ohne Gurke einfrieren (Gurke frisch dazu)."],
     tips: [["Seit 15.11.: 6 Boxen", "Deine Version mit 900 g Quinoa und Ziegenkäse: kleinere Box als bisher (~825 statt ~1035 kcal). Fehlt Energie, kommt sie über den Abend-Shake."], ["Box 5 und 6", "Gekochtes Poulet und Quinoa halten im Kühlschrank 4 Tage. Box 5 und 6 deshalb ohne Gurke einfrieren und am Vorabend in den Kühlschrank legen, die Gurke frisch dazu."], ["Fisch-Variante", "Poulet durch 400 g gekochte Crevetten oder 3 Dosen Thon in Wasser ersetzen."], ["Mehr Energie", "Dressing ×1.5 (40 g Olivenöl): +25 kcal pro Box. Oder 30 g Kürbiskerne drüber: +30 kcal pro Box."]] },
   pasta: { name: "Pasta Pesto", short: "Pasta", full: "Pasta mit Pesto alla Calabrese", portions: 1, typ: "warm", time: "15 Min",
-    kcal: 1265, p: 36, kh: 194, f: 36, bs: 10, keeps: "frisch kochen oder 3 Tage im Kühlschrank",
+    kcal: 1265, p: 36, kh: 194, f: 36, bs: 10, keeps: "frisch kochen oder 3 Tage im Kühlschrank", weigh: "Pasta roh gewogen.",
     ing: ["250 g Pasta (roh)", "1 Glas Pesto alla Calabrese vegan mit Tofu (Vemondo, Lidl) · 190 g", "Salz · Pfeffer"],
     steps: ["Pasta in reichlich Salzwasser kochen.", "Abgiessen, eine Kelle Kochwasser aufheben.", "Das ganze Glas Pesto unterheben, mit etwas Kochwasser cremig ziehen, pfeffern."],
     tips: [["Seit 09.11.: 250 g Pasta", "Die Kohlenhydrate stecken neu in den zwei grossen Shakes — der Teller wird wieder normal gross."], ["Seit 01.11. ohne Poulet", "Das Protein ist mit Quark, Shake und Quinoa-Box gedeckt. Ohne Poulet macht die Pasta weniger satt, und das ist im Aufbau ein Vorteil."], ["Mit Poulet", "100 g Poulet dazu: +110 kcal, +23 g Protein. Dein Tag liegt dann bei ~245 g Protein."], ["Noch mehr Energie", "15 g Olivenöl drüber: +135 kcal ohne Volumen."], ["Omega-3", "1–2× pro Woche 150 g Lachs dazu: ~+300 kcal, +30 g Protein und dein Omega-3."]] },
   reis: { name: "Reis-Topf", short: "Reis", full: "Reis-Topf mit Hack, Linsen, Bohnen, Kichererbsen & Broccoli", portions: 7, typ: "warm", time: "40 Min",
-    kcal: 1145, p: 48, kh: 189, f: 18, bs: 17, keeps: "2 Tage im Kühlschrank · Box 3–7 einfrieren",
+    kcal: 1145, p: 48, kh: 189, f: 18, bs: 17, keeps: "2 Tage im Kühlschrank · Box 3–7 einfrieren", weigh: "Reis roh gewogen, Hülsenfrüchte abgetropft.",
     ing: ["1.4 kg Parboiled-Reis (roh) · 200 g pro Box", "500 g Bio-Hack <9 % (Aldi)", "720 g Beluga-Linsen, abgetropft (3 Dosen)", "480 g Kichererbsen, abgetropft (2 Dosen)", "240 g rote Bohnen, abgetropft (1 Glas)",
       "750 g TK-Broccoli (1 Beutel)", "50 g Olivenöl (5 EL)", "3 EL Tomatenmark · Gewürze nach Rotation · Salz · Pfeffer"],
     steps: ["Reis im grössten Topf in reichlich Salzwasser nach Packung kochen (passt er nicht: in zwei Durchgängen), abgiessen und auf einem Blech ausbreiten.", "Hack im Olivenöl krümelig anbraten. Tomatenmark und Gewürze 1 Min mitrösten.",
@@ -1256,12 +1261,30 @@ const MEALS = {
       "Reis unterheben, abschmecken. Alles wiegen, durch 7 teilen und auf 7 Boxen verteilen.", "Innert 1 h kühlen. Box 1–2 in den Kühlschrank, Box 3–7 einfrieren — jeweils am Vorabend die nächste Box in den Kühlschrank."],
     tips: [["Seit 15.11.: 7 Boxen mit Broccoli", "Sonntags kochen, eine Box pro Mittag für die ganze Woche. 200 g Reis roh pro Box. Der Broccoli bringt Vitamine, Volumen und Vitamin C fürs Eisen aus den Linsen, für nur ~35 kcal pro Box."], ["Einfrieren", "Gekochter Reis hält im Kühlschrank nur 2 Tage. Box 3–7 deshalb direkt einfrieren und durchgehend heiss aufwärmen (2–3 Min, umrühren)."], ["Ganz ohne Hack", "Statt Hack 700 g Linsen mehr: ~1135 kcal und 42 g Protein pro Box."], ["Gewürz-Rotation", "Chili · Curry · Mediterran · Asiatisch wie beim Standard-Topf. Makros bleiben gleich."]] },
   gnocchi: { name: "Gnocchi-Pfanne", short: "Gnocchi", full: "Gnocchi-Pfanne mit Poulet, Cherrytomaten & Spinat", portions: 1, typ: "warm", time: "15 Min",
-    kcal: 1255, p: 58, kh: 174, f: 32, bs: 15, keeps: "frisch essen",
+    kcal: 1255, p: 58, kh: 174, f: 32, bs: 15, keeps: "frisch essen", weigh: "Gnocchi mit dem Packungsgewicht, Poulet roh gewogen.",
     ing: ["500 g Gnocchi aus dem Kühlregal (1 Packung)", "120 g Pouletbrust (roh)", "250 g Cherrytomaten", "100 g Babyspinat", "20 g Olivenöl (2 EL)", "25 g Parmesan, gerieben", "1 Knoblauchzehe · ½ TL Paprika · Salz · Pfeffer"],
     steps: ["Poulet würfeln, mit Paprika, Salz und Pfeffer würzen.", "1 EL Öl in einer grossen Bratpfanne erhitzen, Poulet 5–6 Min rundum braten, bis es durch ist. Herausnehmen.",
       "Restliches Öl in die Pfanne. Gnocchi direkt aus der Packung (nicht kochen) 6–8 Min goldbraun braten, ab und zu wenden.", "Knoblauch fein hacken, mit den halbierten Cherrytomaten 2 Min mitbraten, bis sie aufplatzen.",
       "Spinat und Poulet dazugeben, 1 Min zusammenfallen lassen. Parmesan drüber, pfeffern."],
-    tips: [["Gnocchi kleben an?", "Einen Schluck Wasser dazu, Deckel drauf, 2 Min dämpfen, dann offen fertig braten."], ["Ohne Poulet", "−130 kcal, −28 g Protein."], ["Mehr Energie", "1 EL Olivenöl mehr: +90 kcal ohne Volumen."], ["Varianten", "Spinat durch Zucchini oder Peperoni ersetzen, Parmesan durch Mozzarella."]] }
+    tips: [["Gnocchi kleben an?", "Einen Schluck Wasser dazu, Deckel drauf, 2 Min dämpfen, dann offen fertig braten."], ["Ohne Poulet", "−130 kcal, −28 g Protein."], ["Mehr Energie", "1 EL Olivenöl mehr: +90 kcal ohne Volumen."], ["Varianten", "Spinat durch Zucchini oder Peperoni ersetzen, Parmesan durch Mozzarella."]] },
+  /* Seit 14.12.2026 (Dimitris Wunsch): eine 300-g-Packung TK-Pouletleber = 2 Portionen, eine am Kochabend, eine am nächsten Abend.
+     Pro Portion: 150 g Leber (~179 kcal / 25 g P) · 250 g Pasta (888 / 31) · 15 g Olivenöl (133) · 1 Zwiebel · 2 Zehen Knoblauch · 100 g Spinat. */
+  leber: { name: "Leber-Pasta", short: "Leber", full: "One-Pot-Pasta mit Pouletleber, Zwiebeln & Rosmarin", portions: 2, unit: ["Portion", "Portionen"], typ: "warm", time: "30 Min",
+    kcal: 1275, p: 60, kh: 190, f: 26, bs: 12, keeps: "Portion 2 am nächsten Abend, 1 Tag im Kühlschrank", weigh: "Pasta roh gewogen, Leber aufgetaut. Ohne Parmesan.",
+    ing: ["300 g Pouletleber, tiefgekühlt (1 Packung)", "500 g Penne oder Fusilli (roh)", "30 g Olivenöl (3 EL): 2 EL zum Anbraten, 1 EL zum Schluss", "2 Zwiebeln, in feinen Streifen", "4 Knoblauchzehen, in Scheiben",
+      "2 Zweige Rosmarin, Nadeln fein gehackt (oder 1 TL getrocknet)", "1.2 L Wasser · 2 TL Gemüsebouillon-Pulver", "200 g Babyspinat", "½ Bio-Zitrone (abgeriebene Schale und Saft)", "½ TL Chiliflocken (optional) · Salz · Pfeffer", "40 g Parmesan (optional, nicht eingerechnet)"],
+    steps: ["Am Vorabend: Packung in einer Schüssel über Nacht im Kühlschrank auftauen, nicht bei Zimmertemperatur. Vor dem Kochen das Auftauwasser weggiessen.",
+      "Leber trocken tupfen, nicht waschen (das verspritzt Keime). Sehnen, Fett und grünliche Stellen wegschneiden, in ca. 3 cm grosse Stücke schneiden. Brett, Messer und Hände danach heiss abwaschen.",
+      "2 EL Öl im grössten breiten Topf (mind. 5 L) stark erhitzen. Leber in einer Lage 1 Min pro Seite scharf anbraten, bei Platzmangel in zwei Runden. Innen darf sie noch rosa sein. Auf einen Teller geben.",
+      "Hitze auf mittel. Zwiebeln im Bratfett 5 Min weich und leicht goldig dünsten. Knoblauch, Rosmarin und Chili 1 Min mitbraten, ohne dass der Knoblauch braun wird.",
+      "Wasser und Bouillon dazugeben, Bratsatz lösen, aufkochen. Pasta roh hinein und offen köcheln, alle 1–2 Min umrühren, bis noch 4 Min der Packungszeit fehlen. Wird es zu trocken, einen Schluck heisses Wasser nachgiessen.",
+      "Leber samt Saft zurück in den Topf, zugedeckt 5 Min köcheln, bis die Pasta al dente ist. Grösstes Stück aufschneiden: durchgehend graubraun, kein Rosa, kein roter Saft (Kern mind. 70 °C). Sonst 1–2 Min länger.",
+      "Spinat unterheben, bis er zusammenfällt. 1 EL Öl, Zitronenschale und einen Spritzer Saft dazu, mit Salz und Pfeffer abschmecken. Halbieren.",
+      "Portion 2 innert 1 h abkühlen, in einer Glasbox in den Kühlschrank. Am nächsten Abend durchgehend heiss aufwärmen (Pfanne mit einem Schluck Wasser oder Mikrowelle, zwischendurch umrühren)."],
+    tips: [["Auftauen vergessen?", "Packung verschlossen in einen Gefrierbeutel, 45–60 Min in kaltes Wasser legen und das Wasser alle 30 Min wechseln, dann gleich kochen. Nicht gefroren im Pastawasser kochen: Die Leber wird grau und krümelig, verliert die Röstaromen, und B-Vitamine landen im Abguss."],
+      ["Höchstens 1 Packung pro Woche", "Leber hat sehr viel Vitamin A: 150 g liefern rund 5000 µg, die Obergrenze liegt bei ~3000 µg pro Tag. Eine Packung pro Woche, auf zwei Abende verteilt, ist unproblematisch, täglich nicht."],
+      ["Immer ganz durchgaren", "Pouletleber kann Campylobacter tragen. Nie rosa essen wie ein Kalbsleberli: Das grösste Stück muss innen graubraun sein."],
+      ["Mit Parmesan", "20 g pro Portion: +80 kcal, +7 g Protein."], ["Ohne Spinat", "−25 kcal, dann näher an Aglio e Olio. Mit Spinat ist Gemüse dabei."]] }
 };
 function mealFor(k, slot) {
   const m = S.meal && S.meal[k] && S.meal[k][slot];
@@ -1277,7 +1300,8 @@ function mealInfo(id, n, k) {
   if (h) M = Object.assign({}, M, h[1][id]);
   if (id === "topf" || !MEALS[id]) return { id: "topf", name: M.name, short: M.short, kcal: n.T.kcal, p: n.T.p,
     desc: "⅓ Standard-Topf (" + n.reis + " Tassen Reis pro Charge" + (n.dense ? ", ohne Bohnen, 40 g Öl" : "") + ")", sub: "⅓ von 3 Portionen" };
-  return { id: id, name: M.name, short: M.short, kcal: M.kcal, p: M.p, desc: M.portions > 1 ? "1 Box " + M.full : M.full, sub: M.portions > 1 ? "1 von " + M.portions + " Boxen" : "1 Portion frisch" };
+  const U = MEALS[id].unit || ["Box", "Boxen"];
+  return { id: id, name: M.name, short: M.short, kcal: M.kcal, p: M.p, desc: M.portions > 1 ? "1 " + U[0] + " " + M.full : M.full, sub: M.portions > 1 ? "1 von " + M.portions + " " + U[1] : "1 Portion frisch" };
 }
 /* Wahl merken, bevor sich der Standard ändert: abgehakte Tage behalten ihre Mahlzeit */
 function freezeMeals(slot) {
@@ -1292,9 +1316,10 @@ function freezeMeals(slot) {
    Tippen auf eine Mahlzeit wählt sie für diesen Tag und hakt den Slot ab; nochmals tippen nimmt es zurück. */
 function mealPickHtml(slot, k) {
   const n = nutFor(k), ticked = !!(S.mods[k] && S.mods[k][slot]), cur = mealFor(k, slot);
-  return `<div class="seg" style="margin:8px 0 0">${MEAL_PICK.map(id => {
+  const N = MEAL_PICK.length;
+  return `<div class="seg" style="margin:8px 0 0;${pickGrid(N)}">${MEAL_PICK.map((id, i) => {
     const M = MEALS[id], on = ticked && cur === id, plan = !ticked && cur === id;
-    return `<button class="${on ? "on" : ""}" data-mpk="${slot}|${id}" aria-pressed="${on}" style="white-space:normal;line-height:1.25;padding:7px 3px${on ? ";color:var(--good)" : plan ? ";color:var(--blue)" : ""}">
+    return `<button class="${on ? "on" : ""}" data-mpk="${slot}|${id}" aria-pressed="${on}" style="${pickSpan(i, N)}white-space:normal;line-height:1.25;padding:7px 3px${on ? ";color:var(--good)" : plan ? ";color:var(--blue)" : ""}">
         <span style="display:block">${esc(M.short)}</span>
         <span style="display:block;font-size:11.5px;font-weight:500;color:var(--muted)">${fmtK(mealInfo(id, n, k).kcal)} kcal</span></button>`;
   }).join("")}</div>`;
@@ -2839,6 +2864,8 @@ function bannersFor(k) {
     h += `<div class="banner blue"><span class="ic">🍚</span><div><b>Neue Rezepte ab ${k < MEAL_V4 ? "morgen" : "15.11."}.</b> Reis-Topf mit Broccoli in 7 Boxen (200 g Reis pro Box, eine pro Mittag) · Quinoa-Box so, wie du sie kochst: 6 Boxen mit Ziegenkäse · neu die Gnocchi-Pfanne als schnelles Abendessen. Beide Shakes gross: Frühstück 30 g Whey + 120 g Oats, Abend-Shake nach Stufe. Fehlt Energie, kommt sie über den Abend-Shake. Mengen: Ernährung → Hauptmahlzeiten.</div></div>`;
   else if (!APP.session && k >= "2026-11-08" && k <= "2026-11-13")
     h += `<div class="banner blue"><span class="ic">🥤</span><div><b>Rezepte v3 ab Mo 09.11.</b> Beide Shakes gross: Frühstück 30 g Whey + 120 g Oats, Abend-Shake nach Stufe (2 = 100 g · 3 = 120 g · 4 = 150 g Oats + Vollmilch). Dafür Teller normal: Pasta 250 g, Reis-Topf in 5 Boxen, Quinoa unverändert. Ziel-Kalorien bleiben gleich.</div></div>`;
+  if (!APP.session && k >= "2026-12-14" && k <= "2026-12-27")
+    h += `<div class="banner blue"><span class="ic">🍝</span><div><b>Neu: Leber-Pasta als Abendessen.</b> Eine 300-g-Packung Pouletleber ergibt 2 Portionen, eine am Kochabend und eine am nächsten Abend. Am Vorabend im Kühlschrank auftauen, immer ganz durchgaren und wegen Vitamin A höchstens eine Packung pro Woche. Rezept: Ernährung → Hauptmahlzeiten.</div></div>`;
   const p = phaseFor(k);
   if (isSetupWeek(k)) h += `<div class="banner blue"><span class="ic">🎯</span><div><b>Einstellwoche.</b> ${esc(PLAN.setupWeekRule)}</div></div>`;
   else if (isDeloadWeek(k)) h += `<div class="banner warn"><span class="ic">🪫</span><div><b>Deload-Woche.</b> ${esc(PLAN.deloadRule)}</div></div>`;
@@ -5027,8 +5054,9 @@ function vFood() {
       <div style="font-size:24px;font-weight:750;letter-spacing:-0.3px;margin-top:4px;font-variant-numeric:tabular-nums">${fmtK(de.eatK)}<span style="font-size:15px;color:var(--muted);font-weight:600"> / ${fmtK(de.dayK)} kcal · ${de.eatP} / ${de.dayP} g Protein</span></div>
       ${pbar(de.dayK ? 100 * de.eatK / de.dayK : 0, 8)}
       <div style="margin-top:12px">${eatRows}</div>
-      <button class="minibtn" data-fextra style="width:100%;margin-top:4px">+ Extra gegessen${de.extra ? " · bisher " + fmtK(de.extra) + " kcal" : ""}</button>
-      <div class="note">Mittag und Abend: antippen, was du gegessen hast, nochmals tippen nimmt es zurück. Mit ‹ › holst du vergangene Tage nach. Velo und Schwimmen trägst du auf «Heute» ein.</div>
+      ${de.done < de.mods.length ? `<button class="minibtn blue" data-fall style="width:100%;margin-top:4px">✓ Alles nach Plan gegessen</button>` : ""}
+      <button class="minibtn" data-fextra style="width:100%;margin-top:${de.done < de.mods.length ? 8 : 4}px">+ Extra gegessen${de.extra ? " · bisher " + fmtK(de.extra) + " kcal" : ""}</button>
+      <div class="note">Mittag und Abend: antippen, was du gegessen hast, nochmals tippen nimmt es zurück. Mit ‹ › holst du vergangene Tage nach, «Alles nach Plan gegessen» hakt den ganzen Tag mit einem Tipp ab. Velo und Schwimmen trägst du auf «Heute» ein.</div>
     </div>`;
 
   root.innerHTML = `
@@ -5053,7 +5081,7 @@ function vFood() {
     <h2 class="sec">Hauptmahlzeiten</h2>
     <div class="card">
       ${[["T1", "Mittag"], ["T2", "Abend"]].map(sl => `<div style="${LBL};margin-top:${sl[0] === "T1" ? 0 : 14}px">Standard ${sl[1]}</div>
-      <div class="seg" style="margin:6px 0 0">${MEAL_PICK.map(id => `<button class="${S.mealDef[sl[0]] === id ? "on" : ""}" data-mdef="${sl[0]}|${id}">${esc(MEALS[id].short)}</button>`).join("")}</div>`).join("")}
+      <div class="seg" style="margin:6px 0 0;${pickGrid(MEAL_PICK.length)}">${MEAL_PICK.map((id, i) => `<button class="${S.mealDef[sl[0]] === id ? "on" : ""}" data-mdef="${sl[0]}|${id}" style="${pickSpan(i, MEAL_PICK.length)}">${esc(MEALS[id].short)}</button>`).join("")}</div>`).join("")}
       <div class="note">Der Plan für jeden Tag ab heute. Was du wirklich gegessen hast, tippst du oben an. Schon eingetragene Tage behalten ihre Mahlzeit.</div>
     </div>
     ${MEAL_PICK.map(id => { const mi = mealInfo(id, n), M = MEALS[id]; return `<button class="card" data-mrec="${id}" style="display:block;width:100%;text-align:left">
@@ -5115,6 +5143,12 @@ function vFood() {
   root.querySelectorAll("[data-mrec]").forEach(b => b.addEventListener("click", () => openMeal(b.dataset.mrec)));
   root.querySelectorAll("[data-fmod]").forEach(b => b.addEventListener("click", () => {
     const m = b.dataset.fmod; S.mods[ek] = S.mods[ek] || {}; S.mods[ek][m] = !S.mods[ek][m]; save(); vFood();
+  }));
+  /* Ein Tipp für den ganzen Tag (Dimitris Wunsch vom 15.11.): hakt alle geplanten Module ab, Mittag/Abend mit der geplanten Mahlzeit */
+  root.querySelectorAll("[data-fall]").forEach(b => b.addEventListener("click", () => {
+    S.mods[ek] = S.mods[ek] || {}; pinMeals(ek);
+    modsForDay(ek).forEach(m => { S.mods[ek][m] = true; });
+    save(); renderAll();
   }));
   root.querySelectorAll("[data-fextra]").forEach(b => b.addEventListener("click", () => extraSheet(ek)));
   root.querySelectorAll("[data-eatnav]").forEach(b => b.addEventListener("click", () => {
@@ -5443,7 +5477,7 @@ function openMenu(n) {
 function openMeal(id) {
   const n = nutFor(todayKey()), M = MEALS[id] || MEALS.topf, mi = mealInfo(id, n);
   const ing = id === "topf" ? potList(n) : M.ing, steps = id === "topf" ? null : M.steps, tips = id === "topf" ? POT.notes : M.tips;
-  const macro = M.kh ? `<div class="card" style="padding:10px 16px">${[["kcal", fmtK(M.kcal)], ["Protein", M.p + " g"], ["Kohlenhydrate", M.kh + " g"], ["Fett", M.f + " g"], ["Ballaststoffe", M.bs + " g"]].map(x => `<div class="kv"><span class="k">${x[0]}</span><span class="v">${x[1]}</span></div>`).join("")}<div class="note">Pro Portion. ${id === "pasta" ? "Pasta roh gewogen." : id === "reis" ? "Reis roh gewogen, Hülsenfrüchte abgetropft." : "Quinoa roh gewogen."}</div></div>` : "";
+  const macro = M.kh ? `<div class="card" style="padding:10px 16px">${[["kcal", fmtK(M.kcal)], ["Protein", M.p + " g"], ["Kohlenhydrate", M.kh + " g"], ["Fett", M.f + " g"], ["Ballaststoffe", M.bs + " g"]].map(x => `<div class="kv"><span class="k">${x[0]}</span><span class="v">${x[1]}</span></div>`).join("")}<div class="note">Pro Portion.${M.weigh ? " " + esc(M.weigh) : ""}</div></div>` : "";
   openSheet(`
     <div class="sheettitle">${esc(M.full)}</div>
     <div style="color:var(--muted);font-size:13.5px;margin-bottom:10px">≈${fmtK(mi.kcal)} kcal · ${mi.p} g Protein pro Portion · ${M.portions} ${M.portions === 1 ? "Portion" : "Portionen"} · ${esc(M.time)}${M.keeps ? " · " + esc(M.keeps) : ""}</div>
