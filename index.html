@@ -460,7 +460,7 @@ const PLAN = {
       kcal: "2790 → 3150 → 3500 kcal", protein: "~250 g Protein", mods: ["Q", "PW", "S", "T1", "T2"], nut: "bulk",
       desc: "Deload + Kalorien-Ramp: Topf mit 2 Tassen Reis, Shake 40/100, ab Do Snack S. +1–1.5 kg = Glykogen und Wasser, kein Fett." },
     { id: "bulk", name: "Aufbau", short: "Aufbau", from: "2026-09-28", to: "2027-05-30",
-      kcal: "~3360–4240 kcal je nach Stufe", protein: "~200–220 g Protein", mods: ["Q", "PW", "S", "T1", "T2"], nut: "bulk",
+      kcal: "~2950–3650 kcal je nach Stufe", protein: "~200–230 g Protein", mods: ["Q", "PW", "S", "T1", "T2"], nut: "bulk",
       rate: [0.15, 0.25], targetW: [100, 102],
       desc: "Bis 30.05.: ab 27.12. +0.15–0.25 kg/Wo → Winter-Peak ~101–102 kg. Langsamer als bisher, damit mehr Muskel und weniger Fett dazukommt. 05.–20.02. Mexiko: Gewicht halten. Velo und Schwimmen werden voll zurückgegessen.",
       rule: "Stufenwechsel nach Regel, nie nach Gefühl: 2 Wochen unter +0.1 kg/Wo → nächste Stufe · über +0.35 kg/Wo oder Taille über 95 cm → eine Stufe zurück. Immer auf dem 7-Tage-Ø." },
@@ -1162,15 +1162,18 @@ const QUARK = { kcal: 330, p: 60 };
    Ziel-Kalorien pro Stufe praktisch unverändert; Tage davor rechnen mit STUFEN_ABEND_V2 bzw. 100 g Oats im Frühstücks-Shake. */
 const NUT_V3 = "2026-11-09";
 const STUFEN = {
-  1: { reis: "2", T: { kcal: 1120, p: 74 }, abend: null, kcal: "~3360" },
-  2: { reis: "2", T: { kcal: 1120, p: 74 }, abend: { whey: 0, oats: 100, milk: 300, milkK: 0.65 }, kcal: "~3570" },
-  3: { reis: "2", T: { kcal: 1120, p: 74 }, abend: { whey: 0, oats: 120, milk: 400, milkK: 0.65 }, kcal: "~3710" },
-  4: { reis: "2", T: { kcal: 1120, p: 74 }, abend: { whey: 0, oats: 150, milk: 500, milkK: 0.65 }, kcal: "~4240" }
+  1: { reis: "2", T: { kcal: 1120, p: 74 }, abend: null, kcal: "~2950" },
+  2: { reis: "2", T: { kcal: 1120, p: 74 }, abend: { whey: 0, oats: 60, milk: 200, milkK: 0.65 }, kcal: "~3300" },
+  3: { reis: "2", T: { kcal: 1120, p: 74 }, abend: { whey: 0, oats: 90, milk: 300, milkK: 0.65 }, kcal: "~3480" },
+  4: { reis: "2", T: { kcal: 1120, p: 74 }, abend: { whey: 0, oats: 120, milk: 400, milkK: 0.65 }, kcal: "~3650" }
 };
+/* 09.11.–27.12.2026 */
+const STUFEN_ABEND_V3 = { 1: null, 2: { whey: 0, oats: 100, milk: 300, milkK: 0.65 }, 3: { whey: 0, oats: 120, milk: 400, milkK: 0.65 }, 4: { whey: 0, oats: 150, milk: 500, milkK: 0.65 } };
 const STUFEN_ABEND_V2 = { 1: null, 2: { whey: 0, oats: 60, milk: 300, milkK: 0.65 }, 3: { whey: 0, oats: 90, milk: 400, milkK: 0.65 }, 4: { whey: 0, oats: 130, milk: 600, milkK: 0.65 } };
 const STUFEN_ABEND_OLD = { 1: null, 2: { whey: 30, oats: 50 }, 3: { whey: 30, oats: 100 }, 4: { whey: 30, oats: 100, milk: 500, milkK: 0.65 } };
 /* Tagesziele früherer Ären (nur für die Snack-Reserve vergangener Tage): bis 03.11. und 04.–08.11. (Live-Version «mehr Carbs»). */
-/* Seit 28.12.2026: Hauptmahlzeiten kleiner (150 g Reis bzw. 200 g Pasta roh), der 2. Shake wandert auf ~16:00. Werte mit Curry + Pasta gerechnet. */
+/* Seit 28.12.2026: Hauptmahlzeiten kleiner (150 g Reis bzw. 200 g Pasta roh), der 2. Shake wandert auf ~16:00. Werte mit Curry + Pasta gerechnet.
+   Stufen neu kalibriert: Im November hielt das übliche Essen ohne 2. Shake und Snack (~3100 kcal) das Gewicht. Stufe 2 liegt ~200–300 darüber. */
 const STUFEN_KCAL_V2 = { 1: 3420, 2: 3720, 3: 3910, 4: 4230 };
 const STUFEN_KCAL_V3A = { 1: 3680, 2: 4090, 3: 4270, 4: 4550 };
 function stufeKcal(st, k) {
@@ -1181,10 +1184,10 @@ function stufeKcal(st, k) {
 }
 const STUFEN_TABLE = [
   ["cut1", "Mini-Cut", "1.5 Tassen · Shake 30/75", "~2790"],
-  ["bulk1", "Aufbau Stufe 1 · Basis", "Quark + Frühstücks-Shake 30/120 · 2 Hauptmahlzeiten · Snack S fix", "~3360"],
-  ["bulk2", "Aufbau Stufe 2 · 2. Shake", "+ 2. Shake: 100 g Oats + 300 ml Vollmilch", "~3570"],
-  ["bulk3", "Aufbau Stufe 3 · Doppel-Shake", "+ 2. Shake: 120 g Oats + 400 ml Vollmilch", "~3710"],
-  ["bulk4", "Aufbau Stufe 4 · XL", "+ 2. Shake: 150 g Oats + 500 ml Vollmilch + Snack S fix", "~4240"],
+  ["bulk1", "Aufbau Stufe 1 · Basis", "Quark + Frühstücks-Shake 30/120 · 2 Hauptmahlzeiten", "~2950"],
+  ["bulk2", "Aufbau Stufe 2 · 2. Shake", "+ 2. Shake: 60 g Oats + 200 ml Vollmilch", "~3300"],
+  ["bulk3", "Aufbau Stufe 3 · Doppel-Shake", "+ 2. Shake: 90 g Oats + 300 ml Vollmilch", "~3480"],
+  ["bulk4", "Aufbau Stufe 4 · XL", "+ 2. Shake: 120 g Oats + 400 ml Vollmilch", "~3650"],
   ["cut2", "Polish-Cut", "1.5 Tassen · Shake 30/75", "~2790"],
   ["summer", "Sommer", "2 Tassen · Shake 30/100 · ohne S", "~3060"]
 ];
@@ -1261,11 +1264,13 @@ const MEALS = {
       "Parallel: Poulet mit Paprika, ½ TL Kreuzkümmel, Salz und Pfeffer einreiben, 20–24 Min in den Ofen bis 74 °C Kerntemperatur. Lauwarm würfeln.", "Edamame 3 Min in Salzwasser blanchieren, kalt abschrecken.",
       "Peperoni und Gurke würfeln. Dressing verquirlen.", "Alles mischen und auf 6 Boxen verteilen, Ziegenkäse drüberbröseln.", "Innert 1 h in den Kühlschrank. Box 5 und 6 ohne Gurke einfrieren (Gurke frisch dazu)."],
     tips: [["Seit 15.11.: 6 Boxen", "Deine Version mit 900 g Quinoa und Ziegenkäse: kleinere Box als bisher (~825 statt ~1035 kcal). Fehlt Energie, kommt sie über den 2. Shake."], ["Box 5 und 6", "Gekochtes Poulet und Quinoa halten im Kühlschrank 4 Tage. Box 5 und 6 deshalb ohne Gurke einfrieren und am Vorabend in den Kühlschrank legen, die Gurke frisch dazu."], ["Fisch-Variante", "Poulet durch 400 g gekochte Crevetten oder 3 Dosen Thon in Wasser ersetzen."], ["Mehr Energie", "Dressing ×1.5 (40 g Olivenöl): +25 kcal pro Box. Oder 30 g Kürbiskerne drüber: +30 kcal pro Box."]] },
-  pasta: { name: "Pasta Pesto", short: "Pasta", full: "Pasta mit Pesto alla Calabrese", portions: 1, typ: "warm", time: "15 Min",
-    kcal: 1090, p: 30, kh: 158, f: 35, bs: 8, keeps: "frisch kochen oder 3 Tage im Kühlschrank", weigh: "Pasta roh gewogen.",
-    ing: ["200 g Pasta (roh)", "1 Glas Pesto alla Calabrese vegan mit Tofu (Vemondo, Lidl) · 190 g", "Salz · Pfeffer"],
-    steps: ["Pasta in reichlich Salzwasser kochen.", "Abgiessen, eine Kelle Kochwasser aufheben.", "Das ganze Glas Pesto unterheben, mit etwas Kochwasser cremig ziehen, pfeffern."],
-    tips: [["Seit 28.12.: 200 g Pasta", "Kleinerer Teller, damit der 2. Shake am Nachmittag Platz hat."], ["Seit 01.11. ohne Poulet", "Das Protein ist mit Quark, Shake und Quinoa-Box gedeckt. Ohne Poulet macht die Pasta weniger satt, und das ist im Aufbau ein Vorteil."], ["Mit Poulet", "100 g Poulet dazu: +110 kcal, +23 g Protein. Dein Tag liegt dann bei ~220 g Protein."], ["Noch mehr Energie", "15 g Olivenöl drüber: +135 kcal ohne Volumen."], ["Omega-3", "1–2× pro Woche 150 g Lachs dazu: ~+300 kcal, +30 g Protein und dein Omega-3."]] },
+  /* Seit 28.12.2026: mit Poulet und halbem Glas Pesto, so wie Dimitri sie isst (vorgekocht, 2 Portionen).
+     Pro Portion: 200 g Pasta (710 / 25 P) · 120 g Poulet (132 / 28) · 95 g Pesto (190 / 2). */
+  pasta: { name: "Pasta mit Poulet", short: "Pasta", full: "Pasta mit Poulet & Pesto alla Calabrese", portions: 2, unit: ["Portion", "Portionen"], typ: "warm", time: "20 Min",
+    kcal: 1030, p: 55, kh: 150, f: 21, bs: 7, keeps: "Portion 2 bis 2 Tage im Kühlschrank", weigh: "Pasta und Poulet roh gewogen.",
+    ing: ["400 g Pasta (roh)", "240 g Pouletbrust (roh)", "1 Glas Pesto alla Calabrese vegan mit Tofu (Vemondo, Lidl) · 190 g", "Salz · Pfeffer"],
+    steps: ["Pasta in reichlich Salzwasser kochen, eine Kelle Kochwasser aufheben.", "Poulet in 2 cm grosse Würfel schneiden und in einer beschichteten Pfanne 6–8 Min braten. Grösstes Stück aufschneiden: innen weiss, kein rosa Saft.", "Pasta, Poulet und das ganze Glas Pesto mischen, mit Kochwasser cremig ziehen, pfeffern.", "Halbieren. Portion 2 innert 1 h in den Kühlschrank, später durchgehend heiss aufwärmen."],
+    tips: [["Ohne Poulet", "−130 kcal, −28 g Protein pro Portion."], ["Mehr Energie", "Kommt über den 2. Shake, nicht über einen grösseren Teller."], ["Omega-3", "1× pro Woche Lachs statt Poulet, falls du magst. Sonst die Omega-3-Kapseln."]] },
   reis: { name: "Reis-Topf", short: "Reis", full: "Reis-Topf mit Hack, Linsen, Bohnen, Kichererbsen & Broccoli", portions: 7, typ: "warm", time: "40 Min",
     kcal: 1145, p: 48, kh: 189, f: 18, bs: 17, keeps: "2 Tage im Kühlschrank · Box 3–7 einfrieren", weigh: "Reis roh gewogen, Hülsenfrüchte abgetropft.",
     ing: ["1.4 kg Parboiled-Reis (roh) · 200 g pro Box", "500 g Bio-Hack <9 % (Aldi)", "720 g Beluga-Linsen, abgetropft (3 Dosen)", "480 g Kichererbsen, abgetropft (2 Dosen)", "240 g rote Bohnen, abgetropft (1 Glas)",
@@ -1399,6 +1404,7 @@ function sReserve(k) {
   if (p.id !== "bulk" || p.mods.indexOf("S") < 0 || k < MEAL_SWITCH) return false;
   /* Ab 15.11.: Die Hauptmahlzeiten schwanken je nach Wahl um ±300 kcal (Quinoa-Box ~825, Reis-Topf ~1145). Ob S fix ist,
      hängt deshalb nur an der Stufe — fix in Stufe 1 und 4, Reserve in 2 und 3. Fehlt Energie, ist der Abend-Shake der Hebel. */
+  if (k >= MEAL_V5) return true;   // seit 28.12.: Dimitri isst keine Snacks, S ist immer Reserve
   if (k >= MEAL_V4) { const st = curStufe(); return st === 2 || st === 3; }
   const n = nutFor(k);
   const base = p.mods.filter(m => m !== "S").reduce((a, m) => a + modInfo(m, k).kcal, 0) + (n.abend ? shakeK(n.abend) : 0);
@@ -1529,7 +1535,7 @@ const DRESSINGS = [
 
 const FOOD_RULES = [
   ["Protein ist gedeckt — Kalorien über Carbs", "Muskelaufbau braucht ~1.6–2.2 g Protein pro kg, bei dir also 150–210 g. Deine Mahlzeiten liefern ~200–220 g, mit Puffer. Mehr Protein baut nicht mehr Muskel, es sättigt nur und braucht mehr Fleisch. Fehlende Kalorien darum über Oats, Reis, Vollmilch, Nüsse oder Öl holen, nie über mehr Quark, Poulet oder Hack."],
-  ["Trinken statt Reis", "Seit 28.12. 150 g Reis roh pro Portion statt 200 g. Mehr Kalorien kommen über den 2. Shake um ~16:00: ohne (Stufe 1) → 100 g Oats (Stufe 2) → 120 g (Stufe 3) → 150 g (Stufe 4). Flüssig sättigt am wenigsten."],
+  ["Trinken statt Reis", "Seit 28.12. 150 g Reis roh pro Portion statt 200 g. Mehr Kalorien kommen über den 2. Shake um ~16:00: ohne (Stufe 1) → 60 g Oats (Stufe 2) → 90 g (Stufe 3) → 120 g (Stufe 4). Flüssig sättigt am wenigsten."],
   ["Fett, Insulin und Uhrzeit", "Fett setzt an, wer über Wochen mehr isst, als er verbraucht. Ein Shake am Abend macht nicht dicker als derselbe am Nachmittag. Um 16:00 trinkst du ihn, weil er dort zuverlässig Platz hat und der Bauch zum Schlafen leer ist."],
   ["Die Waage entscheidet", "Watch-Kalorien sind eine Richtung, keine exakte Zahl. Gesteuert wird über den 7-Tage-Ø: Ziel +0.15–0.25 kg/Wo · 2 Wochen unter +0.1 → eine Stufe hoch · über +0.35 oder Taille über 95 cm → eine Stufe zurück."],
   ["Restaurant-Regeln (max. 2×/Woche)", "Gericht mit klarem Protein-Anker + Reis/Kartoffeln · Sauce separat · kein Frittiertes · Wasser/Zero · ersetzt eine Topf-Portion, fertig. Einplanen statt bereuen."],
@@ -1643,7 +1649,7 @@ function nutFor(k) {
   const base = NUT[p.nut || "bulk"];
   if (p.id !== "bulk") return Object.assign({ milk: 0, abend: null }, base);
   const st = STUFEN[curStufe()];
-  const abend = k < MEAL_SWITCH ? STUFEN_ABEND_OLD[curStufe()] : k < NUT_V3 ? STUFEN_ABEND_V2[curStufe()] : st.abend;
+  const abend = k < MEAL_SWITCH ? STUFEN_ABEND_OLD[curStufe()] : k < NUT_V3 ? STUFEN_ABEND_V2[curStufe()] : k < MEAL_V5 ? STUFEN_ABEND_V3[curStufe()] : st.abend;
   const oats = k >= NUT_V3 ? 120 : base.oats;   // Doppel-Shake: Frühstücks-Shake seit 09.11. mit 120 g Oats
   return Object.assign({}, base, { oats: oats, reis: st.reis, T: st.T, milk: 0, pb: 0, dense: !!st.dense, abend: abend || null, stufe: curStufe() });
 }
@@ -2303,7 +2309,7 @@ const GLOSSAR = {
   energy: { t: "Erhalt, Ruhe- & Aktivkalorien", s: "Erhalt", cat: "data", alias: ["Ruhekalorien", "Aktivkalorien", "Ruheenergie", "Aktivenergie", "Grundumsatz", "Erhalt"],
     short: "Erhalt heisst: so viele Kalorien essen, wie du verbrauchst. Darüber baust du auf, darunter nimmst du ab.",
     body: ["Ruheenergie (Grundumsatz): was der Körper in Ruhe verbraucht, bei dir rund 2000 kcal.", "Aktivenergie: Bewegung, Training, Schritte. Die Apple Watch misst sie, mit Fehlern von 10–30 %.", "Dazu kommt die Verdauung selbst, etwa 10 % der gegessenen Kalorien.", "Die Waage ist der Schiedsrichter: Die Watch zeigt die Richtung, der 7-Tage-Ø die Wahrheit."],
-    plan: "Erhalt bei knapp 2 m und fünf Trainings: ~3250–3350 kcal. Die Karte «Energie diese Woche» auf «Heute» rechnet beides gegen dein Essen.", see: ["bulk", "avg7"] },
+    plan: "Erhalt nach Waage und Essen im November: ~3000–3200 kcal. Die Watch zeigt mehr und wird darum nach unten korrigiert. Die Karte «Energie diese Woche» auf «Heute» rechnet beides gegen dein Essen.", see: ["bulk", "avg7"] },
   ffmi: { t: "FFMI", cat: "data", alias: ["FFMI"],
     short: "Fat-Free Mass Index: deine Magermasse im Verhältnis zur Grösse, wie ein BMI ohne Fett.",
     body: ["Rechnung: Magermasse in kg geteilt durch die Grösse in Metern im Quadrat. Bei 2 m entspricht FFMI 19 rund 76 kg Magermasse, FFMI 22 rund 88 kg.", "Untrainierte Männer liegen meist bei 17–19, gut trainierte bei 21–23. Natürlich trainiert liegt die grobe Obergrenze um 25."],
@@ -2916,7 +2922,7 @@ function bannersFor(k) {
   if (!APP.session && k >= "2026-12-14" && k <= "2026-12-27")
     h += `<div class="banner blue"><span class="ic">🍝</span><div><b>Neu: Leber-Pasta als Abendessen.</b> Eine 300-g-Packung Pouletleber ergibt 2 Portionen, eine am Kochabend und eine am nächsten Abend. Am Vorabend im Kühlschrank auftauen, immer ganz durchgaren und wegen Vitamin A höchstens eine Packung pro Woche. Rezept: Ernährung → Hauptmahlzeiten.</div></div>`;
   if (!APP.session && k >= "2026-12-27" && k <= "2027-01-17")
-    h += `<div class="banner blue"><span class="ic">🍛</span><div><b>Neuer Plan ab 28.12.</b> Vier Reiskocher-Gerichte statt Reis-Topf, 150 g Reis pro Portion. Der 2. Shake kommt um ~16:00 statt abends, Stufe 2. Arme neu 14 Sätze pro Woche. Kein Deload am 28.12. Ziel Sommer: 99–100 kg. Rezepte: Ernährung → Hauptmahlzeiten.</div></div>`;
+    h += `<div class="banner blue"><span class="ic">🍛</span><div><b>Neuer Plan ab 28.12.</b> Vier Reiskocher-Gerichte statt Reis-Topf, 150 g Reis pro Portion. Der 2. Shake kommt um ~16:00 statt abends: 60 g Oats + 200 ml Vollmilch (Stufe 2, ~3300 kcal). Arme neu 14 Sätze pro Woche, kein Deload. Essen eintragen: ein Tipp auf «Heute alles nach Plan gegessen». Ziel Sommer: 99–100 kg.</div></div>`;
   if (!APP.session && k >= "2027-02-05" && k <= "2027-02-20")
     h += `<div class="banner aqua"><span class="ic">🏄</span><div><b>Mexiko: halten statt aufbauen.</b> 2–3× pro Woche ~35 Min Beach Gym genügen. Drücken, Rudern, Curls, Trizeps, dazu einmal Beine. Keine schweren Überkopf-Sätze, Paddeln reicht den Schultern. 2 Shakes pro Tag, Gewicht halten.</div></div>`;
   const p = phaseFor(k);
@@ -4250,7 +4256,8 @@ function svRows(k) {
    + Waagen-Korrektur (Abgleich der Rechnung mit dem Gewichtsverlauf der letzten 14 Tage).
    Die Watch liefert die Schwankung von Tag zu Tag, die Waage das Niveau. Alles Schätzwerte, darum ±150 kcal Toleranz.
    EN.rest = Grundumsatz aus dem seca-Scan (26.04.26), falls der Kurzbefehl keine Ruheenergie liefert. */
-const EN = { rest: 2040, tef: 0.1, kg: 7700, band: 150, cap: 600 };
+const EN = { rest: 2040, tef: 0.1, kg: 7700, band: 150, cap: 600, start: -700, startFrom: "2026-12-28", maxCorr: 900 };
+/* start: Die Watch plus Verdauung zeigte im Herbst ~700 kcal pro Tag mehr, als Waage und Essen hergeben. Gilt, bis der Abgleich genug eigene Daten hat. */
 /* Bausteine für «Mehr essen»: dicht vor voluminös — flüssig und fettreich zuerst, kein zusätzliches Protein nötig */
 const EN_ADD = [[175, "30 g Oats + 100 ml Vollmilch mehr im 2. Shake"], [320, "60 g Oats + 150 ml Vollmilch mehr im 2. Shake"], [90, "15 g Erdnussbutter in den Shake"], [170, "1 Banane + 1 EL Honig"], [185, "50 g Oats in Shake oder Quark"], [250, "40 g Nüsse"],
   [280, "50 g Granola + 20 g Honig in den Quark"], [325, "500 ml Vollmilch statt Wasser im Shake"], [415, "Shake mit 500 ml Vollmilch + 15 g Erdnussbutter"],
@@ -4302,10 +4309,10 @@ function dayEnergy(k, rt) {
 }
 /* Abgleich mit der Waage über die 14 Tage vor heute. corr = kcal/Tag, um die der Verbrauch real höher (+) oder tiefer (−) liegt. */
 function energyCalib() {
-  const tk = todayKey(), from = addDays(tk, -14);
+  const tk = todayKey(), from = addDays(tk, -14), c0 = tk >= EN.startFrom ? EN.start : 0;
   for (let i = 1; i < PLAN.phases.length; i++) {   // nach Cut ↔ Aufbau verfälschen Wasser und Glykogen das Gewicht
     const a = PLAN.phases[i - 1], b = PLAN.phases[i];
-    if ((a.nut || "bulk") !== (b.nut || "bulk") && b.from <= tk && from < addDays(b.from, 14)) return { lock: addDays(b.from, 28) };
+    if ((a.nut || "bulk") !== (b.nut || "bulk") && b.from <= tk && from < addDays(b.from, 14)) return { lock: addDays(b.from, 28), corr: c0 };
   }
   const w1 = [], w2 = [], bals = [], rt = enRestTyp();
   for (let i = 1; i <= 14; i++) {
@@ -4313,9 +4320,9 @@ function energyCalib() {
     if (w != null) (i <= 7 ? w2 : w1).push(w);
     if (e.bal != null) bals.push(e.bal);
   }
-  if (w1.length < 4 || w2.length < 4 || bals.length < 8) return { need: { w: Math.min(w1.length, w2.length), e: bals.length } };
+  if (w1.length < 4 || w2.length < 4 || bals.length < 8) return { need: { w: Math.min(w1.length, w2.length), e: bals.length }, corr: c0 };
   const dW = avg(w2) - avg(w1), implied = dW * EN.kg / 7, calc = avg(bals);
-  let corr = Math.max(-500, Math.min(500, r50(calc - implied)));
+  let corr = Math.max(-EN.maxCorr, Math.min(EN.maxCorr, r50(calc - implied)));
   if (Math.abs(corr) < 100) corr = 0;
   return { corr: corr, dW: dW, implied: implied, calc: calc, n: bals.length };
 }
@@ -4473,7 +4480,7 @@ function energySheet() {
   }).join("");
   let calTxt;
   if (c.lock) calTxt = "Abgleich ab " + fmtDate(c.lock) + ". Nach dem Wechsel aus dem Cut verfälschen Wasser und Glykogen das Gewicht.";
-  else if (c.need) calTxt = "Der Abgleich braucht 14 Tage mit mindestens 4 Wägungen pro Woche (jetzt " + c.need.w + ") und 8 gezählten Tagen (jetzt " + c.need.e + ").";
+  else if (c.need) calTxt = "Der Abgleich braucht 14 Tage mit mindestens 4 Wägungen pro Woche (jetzt " + c.need.w + ") und 8 gezählten Tagen (jetzt " + c.need.e + ")." + (c.corr ? " Bis dahin rechnet die App mit " + sgnK(c.corr) + " kcal pro Tag, weil die Watch bei dir zu viel anzeigt." : "");
   else if (!c.corr) calTxt = "Rechnung und Waage stimmen überein (" + sgn1(c.dW) + " kg/Wo in den letzten 14 Tagen).";
   else calTxt = "Die Waage zeigt " + sgn1(c.dW) + " kg/Wo, gerechnet waren Ø " + sgnK(r10(c.calc)) + " kcal pro Tag. Darum zählt der Verbrauch " + sgnK(c.corr) + " kcal pro Tag.";
   const r = rateFor(p);
@@ -4594,6 +4601,8 @@ function vHome() {
   const modTitle = r => `${r.id.replace(/[12]$/, "")} · ${r.name}`;
   const modLine = r => `${r.desc} · ≈${fmtK(r.kcal)} kcal · ${r.p} g Protein`;
 
+  // Ein Tipp pro Tag genügt: heute, und gestern falls dort nichts eingetragen ist (ab 28.12.)
+  const yk = addDays(k, -1), yOpen = yk >= "2026-12-28" && !Object.values(S.mods[yk] || {}).some(Boolean) && !(+S.extra[yk] > 0);
   // Hero: gegessen vs. Tagesziel
   const planK = p.id === "bulk" ? STUFEN[curStufe()].kcal + " kcal pro Tag" : p.kcal;
   const eatBack = nut.eat === "full" ? "Velo und Schwimmen werden voll zurückgegessen." : "Cut: beim Velo nur die Untergrenze zurückessen.";
@@ -4605,10 +4614,12 @@ function vHome() {
       <div class="row" style="justify-content:space-between;margin-top:14px"><span style="font-size:13px;font-weight:600;color:var(--muted)">Protein</span><span style="font-size:15px;font-weight:700;font-variant-numeric:tabular-nums">${eatP} <span style="color:var(--muted);font-weight:600">/ ${dayP} g</span></span></div>
       ${pbar(dayP ? 100 * eatP / dayP : 0, 6)}
       <div class="note">Mahlzeiten ${doneMods}/${mods.length}${extraK ? " + " + fmtK(extraK) + " kcal Extra" : ""} · Plan: ${esc(planK)}${p.protein && p.protein !== "—" ? " · " + esc(p.protein) : ""}. ${eatBack}${cp ? " Nächster Checkpoint: " + esc(cp.label) + " (" + fmtDate(cp.date) + ")" : ""}</div>
+      ${doneMods < mods.length ? `<button class="minibtn blue" data-hall="${k}" style="width:100%;margin-top:12px">✓ Heute alles nach Plan gegessen</button>` : ""}
+      ${yOpen ? `<button class="minibtn" data-hall="${yk}" style="width:100%;margin-top:8px">Gestern fehlt: ✓ nach Plan gegessen</button>` : ""}
     </div>`;
 
   // Als Naechstes: erster offener Punkt des Tages
-  const lightsOut = RECOVERY.evening.steps[2] ? RECOVERY.evening.steps[2][0] : "22:45";
+  const lightsOut = (RECOVERY.evening.steps.find(x => /^Licht aus/.test(x[1])) || ["22:15"])[0];
   let next;
   if (!nextId) {
     next = `<div style="${LBL}">Alles erledigt</div>
@@ -4691,7 +4702,7 @@ function vHome() {
   const stepsRow = `<div class="tlrow ${S.steps[k] != null && !stepsProv ? "past" : ""}">
       <div class="d">Abend</div><div class="l">Schritte eintragen</div><div class="dt">${stepsProv ? "⌚ Zwischenstand " + hh.stepsAt + " · abends nochmals «Holen»" : stepsH ? "⌚ aus Apple Health" : "aus iPhone-Health"} · Ziel ${esc(PLAN.steps.replace(" Schritte/Tag", ""))}</div>
       <div style="margin-top:8px">${numInput("in-steps", S.steps[k], 500, "", "8000")}</div></div>`;
-  const eveRows = RECOVERY.evening.steps.slice(0, 3).map(s0 => {
+  const eveRows = RECOVERY.evening.steps.slice(0, 4).map(s0 => {
     const t = splitStep(s0[1]);
     return `<div class="tlrow"><div class="d" style="font-variant-numeric:tabular-nums">${s0[0]}</div><div class="l">${esc(t[0])}</div><div class="dt">${gx(t[1])}</div>${/4-7-8/.test(s0[1]) ? `<button class="minibtn" data-timer="breath" style="margin-top:8px">🌬️ 4-7-8-Atmung starten</button>` : ""}</div>`;
   }).join("");
@@ -4763,6 +4774,11 @@ function vHome() {
   }));
   const stIn = document.getElementById("in-steps");
   stIn.addEventListener("change", () => { const v = parseInt(stIn.value); if (v >= 0) { S.steps[k] = v; if (S.health[k]) delete S.health[k].stepsAt; save(); vHome(); } else if (!stIn.value) { delete S.steps[k]; save(); vHome(); } });
+  root.querySelectorAll("[data-hall]").forEach(b => b.addEventListener("click", () => {
+    const d = b.dataset.hall; S.mods[d] = S.mods[d] || {}; pinMeals(d);
+    modsForDay(d).forEach(m => { S.mods[d][m] = true; });
+    save(); renderAll();
+  }));
   root.querySelectorAll("[data-mod]").forEach(row => row.addEventListener("click", () => {
     const m = row.dataset.mod; S.mods[k] = S.mods[k] || {};
     S.mods[k][m] = !S.mods[k][m];
@@ -5063,11 +5079,11 @@ function vFood() {
     { id: "PW", title: "PW · Frühstücks-Shake", meta: "≈" + shakeK(n) + " kcal · " + shakeP(n) + " g P", on: true,
       body: n.oats + " g gemahlene Oats + " + n.whey + " g nu3 Whey mit Kreatin, in Wasser. Zusammen mit dem Quark zum Frühstück, Di–Fr nach dem Training." + (n.eat === "full" ? "<br>Im Aufbau jeden Tag gleich, auch am Ruhetag." : "<br>Cut-Ruhetag: nur Whey, ohne Oats (≈" + shakeK(nRest) + " kcal).") },
     { id: "A", title: "A · 2. Shake", meta: isBulk && n.abend ? "≈" + shakeK(n.abend) + " kcal · " + shakeP(n.abend) + " g P" : "ab Stufe 2", on: isBulk && !!n.abend, phase: "Aufbau ab Stufe 2",
-      body: "Dein Aufbau-Hebel statt mehr Reis: " + shakeTxt(isBulk && n.abend ? n.abend : ab) + ((isBulk && n.abend ? n.abend : ab).milk ? "" : ", in Wasser") + ", nachmittags um ~16:00. Fürs Büro: Oats trocken in den Shaker, Milch erst dort dazu. Nur gemahlene Oats und Vollmilch, 5 Min quellen lassen und nochmals schütteln.<br>Ohne Whey: Protein ist mit den Hauptmahlzeiten längst gedeckt. Kreatin nur morgens.<br>Stufe 2: 100 g Oats + 300 ml (≈" + shakeK(STUFEN[2].abend) + " kcal) · Stufe 3: 120 g Oats + 400 ml (≈" + shakeK(STUFEN[3].abend) + " kcal) · Stufe 4: 150 g Oats + 500 ml (≈" + shakeK(STUFEN[4].abend) + " kcal).<br><span class=\"note\">Flüssig sättigt am wenigsten, und um 16:00 stört er weder das Abendessen noch den Schlaf.</span>" },
+      body: "Dein Aufbau-Hebel statt mehr Reis: " + shakeTxt(isBulk && n.abend ? n.abend : ab) + ((isBulk && n.abend ? n.abend : ab).milk ? "" : ", in Wasser") + ", nachmittags um ~16:00. Fürs Büro: Oats trocken in den Shaker, Milch erst dort dazu. Nur gemahlene Oats und Vollmilch, 5 Min quellen lassen und nochmals schütteln.<br>Ohne Whey: Protein ist mit den Hauptmahlzeiten längst gedeckt. Kreatin nur morgens.<br>Stufe 2: 60 g Oats + 200 ml (≈" + shakeK(STUFEN[2].abend) + " kcal) · Stufe 3: 90 g Oats + 300 ml (≈" + shakeK(STUFEN[3].abend) + " kcal) · Stufe 4: 120 g Oats + 400 ml (≈" + shakeK(STUFEN[4].abend) + " kcal).<br><span class=\"note\">Flüssig sättigt am wenigsten, und um 16:00 stört er weder das Abendessen noch den Schlaf.</span>" },
     { id: "T", title: "T · Hauptmahlzeit (2× täglich)", meta: "Mittag " + MEALS[mealFor(k, "T1")].short + " · Abend " + MEALS[mealFor(k, "T2")].short, on: true,
       body: "Zwei Hauptmahlzeiten pro Tag, ≥4 h Abstand. Heute: Mittag " + esc(mealInfo(mealFor(k, "T1"), n, k).name) + " (≈" + fmtK(mealInfo(mealFor(k, "T1"), n, k).kcal) + " kcal), Abend " + esc(mealInfo(mealFor(k, "T2"), n, k).name) + " (≈" + fmtK(mealInfo(mealFor(k, "T2"), n, k).kcal) + " kcal). Was du gegessen hast, tippst du oben bei «Heute gegessen» oder auf «Heute» an. Den Plan wählst du unten bei «Hauptmahlzeiten»." },
     { id: "S", title: "S · Energie-Snack", meta: "≈355 kcal · 8 g P", on: p.mods.indexOf("S") >= 0, phase: sReserve(k) ? "heute Reserve" : "nur Aufbau",
-      body: "40 g Nüsse + 1 Banane — Office-Schublade. Kaloriendichte statt Volumen.<br>In Stufe 1 und 4 fix. In Stufe 2 und 3 ist er Reserve: Zeigt die Energie-Karte «mehr essen», kommt die Energie zuerst über den 2. Shake; den Snack isst du nur, wenn das nicht reicht, und hakst ihn dann ab." },
+      body: "40 g Nüsse + 1 Banane — Office-Schublade. Kaloriendichte statt Volumen.<br>Seit 28.12. in allen Stufen Reserve: Zeigt die Energie-Karte «mehr essen», kommt die Energie zuerst über den 2. Shake; den Snack isst du nur, wenn das nicht reicht, und hakst ihn dann ab." },
     { id: "V", title: "V · Velo-Modul", meta: "an Velotagen", on: true, phase: n.eat === "full" ? "voll zurückessen" : "Cut: nur Untergrenze",
       body: "<b>Kurz (≤90′, Rolle, halbe Runde):</b> " + esc(vk.desc) + " — ≈" + fmtK(vk.kcal) + " kcal<br><b>Lang (ganze Zürisee-Runde):</b> " + esc(vl.desc) + " — ≈" + fmtK(vl.kcal) + " kcal<br><span class=\"note\">Eine lange Runde kostet dich ~1200–1600 kcal. Im Aufbau nicht nachgegessen = fast der ganze Wochen-Überschuss weg.</span>" },
     { id: "W", title: "W · Schwimm-Modul", meta: n.eat === "full" ? "≈" + Math.round(n.oats * 3.7) + " kcal" : "im Cut eingerechnet", on: n.eat === "full", phase: "an Schwimmtagen im Aufbau",
