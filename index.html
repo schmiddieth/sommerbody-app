@@ -462,7 +462,7 @@ const PLAN = {
     { id: "bulk", name: "Aufbau", short: "Aufbau", from: "2026-09-28", to: "2027-05-30",
       kcal: "~2950–3620 kcal je nach Stufe", protein: "~200–230 g Protein", mods: ["Q", "PW", "S", "T1", "T2"], nut: "bulk",
       rate: [0.2, 0.3], targetW: [101, 103],
-      desc: "Bis 30.05.: Muskelaufbau zuerst, +0.2–0.3 kg/Wo → Winter-Peak ~102 kg. 28.12.–17.01. Testphase: jeden Tag gleich viel essen. 05.–20.02. Mexiko: Gewicht halten. Velo und Schwimmen werden voll zurückgegessen.",
+      desc: "Bis 30.05.: Muskelaufbau zuerst, +0.2–0.3 kg/Wo → Winter-Peak ~102 kg. 28.12.–17.01. Testphase: jeden Tag gleich viel essen. 05.–20.02. Mexiko: Gewicht halten. Lange Velotouren zurückessen.",
       rule: "Stufenwechsel nach Regel, nie nach Gefühl: ab 18.01. 2 Wochen unter +0.15 kg/Wo → nächste Stufe · über +0.4 kg/Wo oder Taille über 97 cm → eine Stufe zurück. Immer auf dem 7-Tage-Ø." },
     { id: "cut2", name: "Polish-Cut", short: "Polish-Cut", from: "2027-05-31", to: "2027-06-27",
       kcal: "~2790 kcal Trainingstag · ~2500 Ruhetag", protein: "~240 g Protein", mods: ["Q", "PW", "T1", "T2"], nut: "cut",
@@ -503,13 +503,13 @@ const PLAN = {
 
 const RECOVERY = {
   week: [
-    ["Mo", "frei", "Spaziergang · NSDR · optional Schwimmen oder Sauna bis ~20:00"],
-    ["Di", "Oberkörper A · 07:15", "Mittags-Spaziergang · abends 10-Min-Reset"],
+    ["Mo", "Schwimmen · 16:00", "30–40 Min locker · danach der 2. Shake"],
+    ["Di", "Oberkörper A · 07:15–08:00", "Mittags-Spaziergang · abends 10-Min-Reset"],
     ["Mi", "Unterkörper A · 07:15", "Velo-Fenster 17–20 Uhr, nur halbe Runde (bis 25.10.) · NSDR"],
-    ["Do", "Oberkörper B · 07:15", "Mittags-Spaziergang · NSDR"],
+    ["Do", "Oberkörper B · 07:15–08:00", "Mittags-Spaziergang · NSDR"],
     ["Fr", "Unterkörper B · 07:15", "Abend frei: Wochen-Abschaltritual"],
-    ["Sa", "Pump-Session 45′ (Sa oder So)", "Velo lange Runde oder Schwimmen · Sauna 2–3 Gänge"],
-    ["So", "Pump-Session 45′, falls nicht am Sa", "Sonntag-System: Reiskocher-Gericht, Review, Check-in 17:00 · Spaziergang oder Velo"]
+    ["Sa", "Oberkörper C ~60′", "Sauna 2–3 Gänge"],
+    ["So", "aktive Erholung", "Spaziergang, Mobility · Sonntag-System: Reiskocher-Gericht, Review, Check-in 17:00"]
   ],
   weekOld: [
     ["Mo", "Oberkörper schwer (~70′)", "Abends Brain-Dump + 22:45 Licht aus"],
@@ -530,13 +530,13 @@ const RECOVERY = {
         "Letzter Gang mind. 1.5–2 h vor dem Schlafengehen — am Mo-Abend also bis ~20:00 fertig.",
         "Wirkung: Verspannungen (Schulter/Nacken), Entspannung, Schlafqualität am Folgetag."
       ], timer: { type: "sauna", label: "Sauna-Gang starten", min: 10 } },
-    { id: "swim", icon: "🏊", name: "Schwimmen", freq: "Aufbau: 1× optional (Sa, So oder Mo) · Cut: 2×/Woche fix",
+    { id: "swim", icon: "🏊", name: "Schwimmen", freq: "Aufbau: jeden Montag 16:00 · Cut: 2×/Woche",
       lines: [
-        "20–30 Min locker, Kraul und Brust im Wechsel — Zone 2, Tempo «könnte nebenbei reden».",
+        "30–40 Min locker, mehrheitlich Kraul — Zone 2, Tempo «könnte nebenbei reden». Am Dienstag ist Oberkörper schwer: Die Schultern sollen nicht müde sein.",
         "Deine alte Superkraft: schultermobilisierend, gelenkschonend.",
         "Wasserlage streckt genau die Strukturen, die beim Seitenschläfer verspannen.",
         "Kein Intervall-Sprint — das ist Erholung, kein zweites Training.",
-        "Essen: Schwimmen auf «Heute» eintragen → im Aufbau erscheint das Schwimm-Modul W. Im Cut ist es eingerechnet."
+        "Essen: kein Extra. Iss wie an jedem anderen Tag und trink den 2. Shake nach dem Schwimmen."
       ], timer: { type: "nsdr", label: "25-Min-Timer", min: 25 }, counter: "swim" },
     { id: "velo", icon: "🚴", name: "Velo — Zürisee-Runde", freq: "Winter 1–2×/Woche · Sommer mehr · Zone 2 · ersetzt nie Krafttraining",
       lines: [
@@ -603,7 +603,7 @@ const SUNDAY = {
   items: [
     "Reiskocher-Gericht kochen (4 Boxen: 2 Kühlschrank, 2 Gefrierfach) — am Mi folgt das zweite",
     "Wochen-Review in der App (15 Min): Ø-Gewicht vs. Ziel, Adhärenz, Anpassungsregel prüfen",
-    "Woche planen: 5 Trainings (Di–Fr 07:15 + Pump-Session Sa oder So) + 3× NSDR + Velo/Schwimmen + Sonntag-System in den Kalender",
+    "Woche planen: 5 Trainings (Di–Fr 07:15 + Samstag) + Schwimmen Mo 16:00 + 3× NSDR + Sonntag-System in den Kalender",
     "Taille messen (Nabel) und eintragen",
     "17:00 Check-in mit Coach Claude: Wochen-Export senden"
   ]
@@ -831,7 +831,7 @@ const EXERCISES = {
     exec: ["Per Kasten oder Absprung nach oben, Kinn über die Stange.", "In 3–5 s kontrolliert ablassen — laut mitzählen.", "Unten fast gestreckt, Schulterblätter noch aktiv — absteigen, nächste Wiederholung."],
     feel: "Lat, Bizeps, Griffkraft", notFeel: "«Auskugel-Gefühl» unten in der Schulter (dann früher stoppen)",
     mistakes: "Zu schnelles Fallenlassen (bringt nichts) · Kippen und Schwingen",
-    check: "Jede Negative dauert wirklich 3–5 s. Test 1×/Monat am letzten Dienstag: 1 Versuch strikt aus dem Hang → ins Log.",
+    check: "Jede Negative dauert wirklich 3–5 s. Test 1×/Monat am letzten Mittwoch: 1 Versuch strikt aus dem Hang → ins Log.",
     videos: [["How To Do a Negative Pull-Up", "https://www.youtube.com/watch?v=gbPURTSxQLY", "Bodybuilding.com · Englisch"], ["[7] Negative Klimmzüge", "https://www.youtube.com/watch?v=k_45ljv726Y", "Insane Bootcamp · Deutsch"]],
     read: ["What Are Negative Pull Ups & How Do You Do Them?", "https://www.setforset.com/blogs/news/negative-pull-ups", "Set For Set · Fotos, Schritt für Schritt · Englisch"] },
   revfly: { name: "Reverse Fly Maschine", muscles: "hintere Schulter",
@@ -1002,48 +1002,49 @@ const SESSIONS = {
     ] },
 
   /* ---- Ab 10.10.2026: 4 Morgen-Sessions Di–Fr, 07:15–08:15. Die fünf Sessions oben bleiben für das Log. ---- */
-  ua: { key: "ua", name: "Oberkörper A · schwer", day: "Dienstag", dur: "60 Min", time: "07:15",
+  ua: { key: "ua", name: "Oberkörper A · schwer", day: "Dienstag", dur: "45 Min", time: "07:15",
     pauses: "Wechselsatz 60–75 s · Superset ohne Pause",
-    warmup: "5 Min Rad/Rudergerät + Face Pulls 2×15 leicht + Aussenrotation Kabel 2×12 — morgens nie kürzen. Erste Verbundübung: 2 Rampen-Sätze (~50 %×10, ~70 %×5).",
-    after: "Letzter Dienstag im Monat: nach dem Warm-up 1 Klimmzug-Testversuch, strikt aus dem Hang.", afterIcon: "🧗",
+    warmup: "6 Min: 3 Min Rudergerät, dann Face Pulls 2×15 und Aussenrotation 2×12 im Wechsel, ohne Pause. Erste Verbundübung: 2 Rampen-Sätze, der zweite Partner ist dann schon warm.",
+    after: "Um 08:00 ist Schluss, damit das Meeting um 09:00 klappt. Wird es eng: letzte Runde Seitheben und Fliegende weglassen.",
     slots: [
-      { ex: "bench", sets: 4, reps: "6–8", start: "2×24 kg", alts: ["Brustpresse Maschine", "Smith-Bank"], pair: 2 },
-      { ex: "chestrow", sets: 4, reps: "8–10", start: "EW", alts: ["T-Bar mit Brustpad", "Kabelrudern breit"], pair: 1 },
-      { ex: "pullup_neg", sets: 2, reps: "3–5 negativ", start: "Körpergewicht", alts: ["Assisted-Maschine −25 → −10 kg"], note: "Klimmzug-Projekt: 3–5 s ablassen, 90 s Pause. Assisted-Maschine: links die Unterstützung in kg, rechts die Wiederholungen." },
-      { ex: "ohp", sets: 3, reps: "8–10", start: "2×16 kg", alts: ["Schulterpresse Maschine (neutral)", "Landmine-Press"], pair: 5 },
-      { ex: "latwide", sets: 3, reps: "8–10", start: "60 kg", alts: ["Assisted Pull-up Maschine", "Einarm-Latzug Kabel"], pair: 4 },
-      { ex: "latraise_c", sets: 4, reps: "10–15", start: "EW (~5 kg)", alts: ["KH-Seitheben", "Seitheben-Maschine"], ss: 7, note: "Summe zählt: alle 4 Sätze zusammen von 48 auf 56 Wdh., dann die kleinste Stufe mehr. In Satz 1 so viele wie sauber gehen, nicht bei 12 stoppen. Schluss, sobald du Schwung brauchst." },
-      { ex: "cablefly", sets: 3, reps: "12–15", start: "EW", alts: ["Pec Deck", "Kabel-Fliegende tief → hoch"], ss: 6, note: "Ab 29.12. Rollen tief stellen und nach oben-innen ziehen: Das trifft die obere Brust. Mit weniger Gewicht starten. Hinten in die Dehnung, so weit es schmerzfrei geht." }
+      { ex: "bench", sets: 3, reps: "6–8", start: "2×24 kg", alts: ["Brustpresse Maschine", "Smith-Bank"], pair: 2 },
+      { ex: "chestrow", sets: 3, reps: "8–10", start: "EW", alts: ["T-Bar mit Brustpad", "Kabelrudern breit"], pair: 1 },
+      { ex: "ohp", sets: 3, reps: "8–10", start: "2×16 kg", alts: ["Schulterpresse Maschine (neutral)", "Landmine-Press"], pair: 4 },
+      { ex: "latwide", sets: 3, reps: "8–10", start: "60 kg", alts: ["Assisted Pull-up Maschine", "Einarm-Latzug Kabel"], pair: 3 },
+      { ex: "latraise_c", sets: 4, reps: "10–15", start: "EW (~5 kg)", alts: ["KH-Seitheben", "Seitheben-Maschine"], ss: 6, note: "Summe zählt: alle 4 Sätze zusammen von 48 auf 56 Wdh., dann das 625-g-Zusatzgewicht (~5.1 kg), danach die nächste Platte. In Satz 1 so viele wie sauber gehen, nicht bei 12 stoppen. Schluss, sobald du Schwung brauchst." },
+      { ex: "cablefly", sets: 3, reps: "12–15", start: "EW", alts: ["Pec Deck", "Kabel-Fliegende tief → hoch"], ss: 5, note: "Ab 29.12. Rollen tief stellen und nach oben-innen ziehen: Das trifft die obere Brust. Mit weniger Gewicht starten. Hinten in die Dehnung, so weit es schmerzfrei geht." }
     ] },
   la: { key: "la", name: "Unterkörper A + Arme", day: "Mittwoch", dur: "60 Min", time: "07:15",
     pauses: "Verbund 2–2½ Min · Superset ohne Pause",
     warmup: "5 Min Rad/Rudergerät + 2 leichte Beinpresse-Sätze — morgens nie kürzen. Erste Verbundübung: 2 Rampen-Sätze.",
+    after: "Letzter Mittwoch im Monat: nach dem Warm-up 1 Klimmzug-Testversuch, strikt aus dem Hang.", afterIcon: "🧗",
     slots: [
-      { ex: "legpress", sets: 3, reps: "8–10", start: "EW (konservativ)", alts: ["Smith-Kniebeuge fersenerhöht", "Goblet Squat fersenerhöht"], note: "v4: 3 statt 4 Sätze. Nah ans Versagen (RIR 1), dann halten die Beine ihre Masse." },
+      { ex: "legpress", sets: 3, reps: "8–10", start: "EW (konservativ)", alts: ["Smith-Kniebeuge fersenerhöht", "Goblet Squat fersenerhöht"], pair: 2, note: "v4: 3 statt 4 Sätze. Nah ans Versagen (RIR 1), dann halten die Beine ihre Masse." },
+      { ex: "pullup_neg", sets: 3, reps: "3–5 negativ", start: "Körpergewicht", alts: ["Assisted-Maschine −25 → −10 kg"], pair: 1, note: "Klimmzug-Projekt: 3–5 s ablassen. Assisted-Maschine: links die Unterstützung in kg, rechts die Wiederholungen." },
       { ex: "rdl", sets: 3, reps: "8–10", start: "2×22 kg", alts: ["45°-Rückenstrecker (gewichtet)", "Kabel-RDL"], note: "Morgens ist der Rücken steifer: 1 Vorsatz mit halber Last, dann die Arbeitssätze. Bleibt bei RIR 2+." },
-      { ex: "curls", sets: 5, reps: "8–12", start: "2×12 kg", alts: ["SZ-Stange", "Kabel-Curls"], ss: 4, note: "Seit 28.12. 5 Sätze. Arme hier, solange sie frisch sind. Kabel-Curls am gleichen Turm wie die Pushdowns sparen Wege. Bei 12 kg festgefahren? Der Sprung auf 14 kg ist gross: 1. Satz 14 kg × 6–8, Rest 12 kg. Oder Kabel-Curls mit kleinen Schritten." },
-      { ex: "pushdown", sets: 5, reps: "10–15", start: "EW", alts: ["Dip-Maschine"], ss: 3, note: "Seit 28.12. 5 Sätze. Wird es eng, fallen Waden und Bauch weg, nicht die Arme." },
-      { ex: "calf_stand", sets: 3, reps: "10–12", start: "EW", alts: ["Wadenpresse an der Beinpresse"], ss: 6 },
-      { ex: "cablecrunch", sets: 3, reps: "12–15", start: "EW", alts: ["Crunch-Maschine", "Plank-Varianten"], ss: 5 }
+      { ex: "curls", sets: 5, reps: "8–12", start: "2×12 kg", alts: ["SZ-Stange", "Kabel-Curls"], ss: 5, note: "Seit 28.12. 5 Sätze. Arme hier, solange sie frisch sind. Kabel-Curls am gleichen Turm wie die Pushdowns sparen Wege. Bei 12 kg festgefahren? Der Sprung auf 14 kg ist gross: 1. Satz 14 kg × 6–8, Rest 12 kg. Oder Kabel-Curls mit kleinen Schritten." },
+      { ex: "pushdown", sets: 5, reps: "10–15", start: "EW", alts: ["Dip-Maschine"], ss: 4, note: "Seit 28.12. 5 Sätze. Wird es eng, fallen Waden und Bauch weg, nicht die Arme." },
+      { ex: "calf_stand", sets: 3, reps: "10–12", start: "EW", alts: ["Wadenpresse an der Beinpresse"], ss: 7 },
+      { ex: "cablecrunch", sets: 3, reps: "12–15", start: "EW", alts: ["Crunch-Maschine", "Plank-Varianten"], ss: 6 }
     ] },
-  ub: { key: "ub", name: "Oberkörper B · Volumen", day: "Donnerstag", dur: "60 Min", time: "07:15",
+  ub: { key: "ub", name: "Oberkörper B · Volumen", day: "Donnerstag", dur: "45 Min", time: "07:15",
     pauses: "Wechselsatz 60–75 s · Superset ohne Pause",
-    warmup: "5 Min Rad/Rudergerät + Band Pull-aparts 2×15 + Aussenrotation 2×12 — morgens nie kürzen. Erste Verbundübung: 2 Rampen-Sätze.",
+    warmup: "6 Min: 3 Min Rudergerät, dann Band Pull-aparts 2×15 und Aussenrotation 2×12 im Wechsel, ohne Pause. Erste Verbundübung: 2 Rampen-Sätze, der zweite Partner ist dann schon warm.",
+    after: "Um 08:00 ist Schluss, damit das Meeting um 09:00 klappt. Wird es eng: letzte Runde Seitheben und Reverse Fly weglassen.",
     slots: [
       { ex: "incline", sets: 4, reps: "8–12", start: "2×22 kg", alts: ["Schrägbank-Presse Maschine", "Smith schräg"], pair: 2 },
-      { ex: "latclose", sets: 4, reps: "10–12", start: "55 kg", alts: ["Assisted Pull-up", "Einarm-Latzug"], pair: 1 },
-      { ex: "pullup_neg", sets: 2, reps: "3–5 negativ", start: "Körpergewicht", alts: ["Assisted-Maschine −25 → −10 kg"], note: "Klimmzug-Projekt: 3–5 s ablassen, 90 s Pause. Assisted-Maschine: links die Unterstützung in kg, rechts die Wiederholungen." },
-      { ex: "chestpress", sets: 3, reps: "10–12", start: "EW", alts: ["Kabel-Fliegende stehend"], pair: 5 },
-      { ex: "cablerow", sets: 3, reps: "10–12", start: "EW", alts: ["Rudermaschine brustgestützt"], pair: 4 },
-      { ex: "latraise_d", sets: 4, reps: "15–20", start: "2×8 kg", alts: ["Kabel-Seitheben einarmig"], ss: 7 },
-      { ex: "revfly", sets: 3, reps: "15–20", start: "EW", alts: ["Kabel Rear-Delt Fly"], ss: 6 }
+      { ex: "latclose", sets: 3, reps: "10–12", start: "55 kg", alts: ["Assisted Pull-up", "Einarm-Latzug"], pair: 1 },
+      { ex: "chestpress", sets: 3, reps: "10–12", start: "EW", alts: ["Kabel-Fliegende stehend"], pair: 4 },
+      { ex: "cablerow", sets: 3, reps: "10–12", start: "EW", alts: ["Rudermaschine brustgestützt"], pair: 3 },
+      { ex: "latraise_d", sets: 3, reps: "15–20", start: "2×8 kg", alts: ["Kabel-Seitheben einarmig"], ss: 6 },
+      { ex: "revfly", sets: 3, reps: "15–20", start: "EW", alts: ["Kabel Rear-Delt Fly"], ss: 5 }
     ] },
   lb: { key: "lb", name: "Unterkörper B + Schultern/Arme", day: "Freitag", dur: "60 Min", time: "07:15",
     pauses: "Verbund 2–2½ Min · Superset ohne Pause",
     warmup: "5 Min Rad/Rudergerät + 2 leichte Beinpresse-Sätze — morgens nie kürzen. Erste Verbundübung: 2 Rampen-Sätze.",
-    after: "Danach Wochenende: Pump-Session Sa oder So, dazu Sauna und die lange Velo-Runde.",
+    after: "Morgen Oberkörper C, danach Sauna.",
     slots: [
-      { ex: "latraise_c", sets: 4, reps: "15–20", start: "~3–3.5 kg, leichter als am Dienstag", alts: ["KH-Seitheben"], pair: 2, note: "Seit 28.12. ganz am Anfang, solange die Schulter frisch ist. Leichter und langsam: 2–3 s ablassen, einarmig, Arm leicht vor dem Körper." },
+      { ex: "latraise_c", sets: 4, reps: "15–20", start: "3.5 kg, leichter als am Dienstag", alts: ["KH-Seitheben"], pair: 2, note: "Seit 28.12. ganz am Anfang, solange die Schulter frisch ist. Leichter und langsam: 2–3 s ablassen, einarmig, Arm leicht vor dem Körper." },
       { ex: "seatcurl", sets: 3, reps: "10–12", start: "EW", pair: 1, alts: ["Einbeiniger Beinbeuger am Kabel (Fussschlaufe)", "Nordic-Curl-Progression"], note: "Seit 01.11. sitzend statt liegend — die liegende Maschine ist für deine Beinlänge zu kurz. Rückenlehne ganz nach hinten, Knie auf die Drehachse." },
       { ex: "goblet", sets: 3, reps: "10–12", start: "EW (~16–24 kg)", alts: ["Smith-Kniebeuge fersenerhöht", "Bulgarian Split Squats", "Beinpresse enger/tiefer Stand"], note: "Seit 01.11. statt Hack Squat/Pendulum — keine Maschine im Gym. 3 Sätze nah ans Versagen; wird die schwerste KH zu leicht, melden (dann Smith oder 2 KH)." },
       { ex: "hammer", sets: 5, reps: "12–15", start: "2×10 kg", alts: ["Seil-Curls am Kabel"], ss: 5 },
@@ -1052,17 +1053,18 @@ const SESSIONS = {
     ] },
 
   /* ---- Ab 17.10.2026 optional, ab Training v4 (Woche ab 19.10.2026) fix: 5. Einheit an einem freien Tag (Sa oder So), zählt ins Wochen-Soll. ---- */
-  px: { key: "px", name: "Pump-Session · Oberkörper", day: "Sa oder So", dur: "50 Min",
+  px: { key: "px", name: "Oberkörper C · Samstag", day: "Sa oder So", dur: "60 Min",
     pauses: "Wechselsatz 60–75 s · Superset ohne Pause, 60 s zwischen den Runden",
     warmup: "5 Min Rad/Rudergerät + Face Pulls 2×15 leicht + Aussenrotation Kabel 2×12. Schrägbank: 2 Rampen-Sätze.",
-    after: "Fix als 5. Einheit: Sa oder So, einmal pro Woche, nie am Montag (am Dienstag ist Oberkörper schwer). Fällt sie aus: nicht nachholen. Ist aber der Donnerstag ausgefallen, ist sie Pflicht: sonst bekommt die obere Brust in der Woche fast nichts. Neue Sätze bis 08.11. mit RIR 2 — der Deload vom 09.11. ist gestrichen, nächster: Mexiko im Februar", afterIcon: "💪",
+    after: "Fix am Samstag, ohne Zeitdruck: Hier steht, was am Di und Do wegen des Meetings keinen Platz hat. Geht der Samstag nicht: Sonntag. Nie am Montag.", afterIcon: "💪",
     slots: [
-      { ex: "inclinemach", sets: 3, reps: "8–12", start: "EW", alts: ["KH-Schrägbankdrücken", "Smith schräg"], pair: 2, note: "3. Brust-Tag der Woche: obere Brust. Unten 1 s in der Dehnung halten." },
-      { ex: "latwide", sets: 3, reps: "10–15", start: "~10 % leichter als am Dienstag", alts: ["Einarm-Latzug Kabel", "Assisted Pull-up Maschine"], pair: 1, note: "Seit 28.12.: dritter Lat-Reiz der Woche für die V-Form, im Wechsel mit der Schrägbank." },
-      { ex: "latraise_c", sets: 4, reps: "10–15", start: "wie am Dienstag", alts: ["KH-Seitheben", "Seitheben-Maschine"], ss: 4, note: "Letzter Satz als Drop-Satz: Wenn nichts Sauberes mehr geht, sofort ~40 % leichter und nochmals 8–10 Wdh. So kommt mehr Reiz ohne schwereres Gewicht." },
-      { ex: "revfly", sets: 3, reps: "15–20", start: "EW", alts: ["Kabel Rear-Delt Fly"], ss: 3 },
-      { ex: "inclinecurl", sets: 4, reps: "10–15", start: "2×8 kg", alts: ["Bayesian-Curl am Kabel", "KH-Curls"], ss: 6, note: "Arme hinter dem Körper: maximale Dehnung im Bizeps." },
-      { ex: "ohtri", sets: 4, reps: "10–15", start: "leicht, Gewicht finden (RIR 3)", alts: ["French Press liegend (wenn die Schulter überkopf zwickt)", "Trizeps Pushdown"], ss: 5, note: "Seit 28.10. statt French Press: Überkopf dehnt den langen Trizepskopf am stärksten, und er ist der grösste Teil des Oberarms. Erster Satz leicht als Schulter-Test. Zwickt es vorn in der Schulter: heute French Press liegend." }
+      { ex: "inclinemach", sets: 4, reps: "8–12", start: "EW", alts: ["KH-Schrägbankdrücken", "Smith schräg"], pair: 2, note: "3. Brust-Tag der Woche: obere Brust. Unten 1 s in der Dehnung halten." },
+      { ex: "latwide", sets: 4, reps: "10–15", start: "~10 % leichter als am Dienstag", alts: ["Einarm-Latzug Kabel", "Assisted Pull-up Maschine"], pair: 1, note: "Seit 28.12.: dritter Lat-Reiz der Woche für die V-Form, im Wechsel mit der Schrägbank." },
+      { ex: "pullup_neg", sets: 2, reps: "3–5 negativ", start: "Körpergewicht", alts: ["Assisted-Maschine −25 → −10 kg"], note: "Klimmzug-Projekt: 3–5 s ablassen. Assisted-Maschine: links die Unterstützung in kg, rechts die Wiederholungen." },
+      { ex: "latraise_c", sets: 5, reps: "10–15", start: "wie am Dienstag", alts: ["KH-Seitheben", "Seitheben-Maschine"], ss: 5, note: "Letzter Satz als Drop-Satz: Wenn nichts Sauberes mehr geht, sofort auf ~2.5 kg und nochmals 8–10 Wdh. So kommt mehr Reiz ohne schwereres Gewicht." },
+      { ex: "revfly", sets: 3, reps: "15–20", start: "EW", alts: ["Kabel Rear-Delt Fly"], ss: 4 },
+      { ex: "inclinecurl", sets: 4, reps: "10–15", start: "2×8 kg", alts: ["Bayesian-Curl am Kabel", "KH-Curls"], ss: 7, note: "Arme hinter dem Körper: maximale Dehnung im Bizeps." },
+      { ex: "ohtri", sets: 4, reps: "10–15", start: "leicht, Gewicht finden (RIR 3)", alts: ["French Press liegend (wenn die Schulter überkopf zwickt)", "Trizeps Pushdown"], ss: 6, note: "Seit 28.10. statt French Press: Überkopf dehnt den langen Trizepskopf am stärksten, und er ist der grösste Teil des Oberarms. Erster Satz leicht als Schulter-Test. Zwickt es vorn in der Schulter: heute French Press liegend." }
     ] }
 };
 
@@ -1076,9 +1078,9 @@ const RESTDAY_OLD = {
   0: { title: "Sonntag — komplett frei", lines: ["Sonntag-System: Doppel-Topf + Review + Woche planen", "17:00 Check-in mit Coach", "Spaziergang", "Taille messen und eintragen"] }
 };
 const RESTDAY = {
-  1: { title: "Ruhetag — Anlauf für vier Morgen", lines: ["Spaziergang / Schritte", "NSDR 10–20 Min", "optional Schwimmen 20–30 Min oder Sauna bis ~20:00", "Tasche packen · 22:15 Licht aus"] },
-  6: { title: "Samstag — Pump-Session + Erholung", lines: ["Pump-Session 45 Min (Sa oder So)", "Velo lange Runde (Zone 2) oder Schwimmen 20–30 Min", "Sauna 2–3 Gänge", "10-Min-Reset Mobility", "Spaziergang / Schritte"], px: true },
-  0: { title: "Sonntag — Sonntag-System", lines: ["Pump-Session 45 Min, falls nicht schon am Sa", "Sonntag-System: Reiskocher-Gericht + Review + Woche planen", "17:00 Check-in mit Coach", "Spaziergang, oder Velo falls am Sa keins war", "Taille messen und eintragen"], px: true }
+  1: { title: "Montag — Schwimmen 16:00", lines: ["Schwimmen 30–40 Min locker, mehrheitlich Kraul (Zone 2)", "2. Shake erst nach dem Schwimmen", "Spaziergang / Schritte", "Tasche packen · 22:15 Licht aus"] },
+  6: { title: "Samstag — Oberkörper C", lines: ["Oberkörper C ~60 Min, ohne Zeitdruck", "Sauna 2–3 Gänge", "Spaziergang / Schritte"], px: true },
+  0: { title: "Sonntag — aktive Erholung", lines: ["Spaziergang, 10-Min-Reset Mobility oder Sauna, sonst nichts", "Sonntag-System: Reiskocher-Gericht + Review + Woche planen", "Taille messen und eintragen", "17:00 Check-in mit Coach", "Oberkörper C nur, falls der Samstag ausgefallen ist"], px: true }
 };
 /* Pump-Session nur an freien Tagen (Sa/So) und nur einmal pro Woche */
 function pxAllowed(k) { const r = restdayFor(k)[fromKey(k).getDay()]; return k >= PLAN_SWITCH && !isTrainDay(k) && !!(r && r.px); }
@@ -1094,13 +1096,15 @@ function pxPending(k) { return isV4Week(k) && pxAllowed(k) && !pxDoneWeek(k) && 
 
 /* 28.12.2026: Arme von 11 auf 14 Sätze, Mexiko-Block, Kurzversion am Abend */
 const TRAINING_RULES = [
-  ["Oberkörper-Fokus (Training v4)", "Bis Mai hat der Oberkörper Vorrang: Brust ~17, seitliche Schulter ~16, Rücken ~21, Bizeps und Trizeps je ~14 harte Sätze pro Woche, verteilt auf drei Tage (Di, Do, Pump-Session) plus die Arme am Mi und Fr. Bei 2 m wirkt dieselbe Muskelmasse flacher: Schultern, Brust und Arme machen den Look. Die Beine halten mit ~6 Sätzen pro Muskel ihre Masse, solange du nah ans Versagen gehst. Die frei werdende Erholung fliesst in den Oberkörper."],
+  ["Oberkörper-Fokus (Training v4)", "Bis Mai hat der Oberkörper Vorrang: Brust ~17, seitliche Schulter ~16, Rücken ~21, Bizeps und Trizeps je ~14 harte Sätze pro Woche, verteilt auf drei Tage (Di, Do, Sa) plus die Arme am Mi und Fr. Bei 2 m wirkt dieselbe Muskelmasse flacher: Schultern, Brust und Arme machen den Look. Die Beine halten mit ~6 Sätzen pro Muskel ihre Masse, solange du nah ans Versagen gehst. Die frei werdende Erholung fliesst in den Oberkörper."],
   ["Neue Sätze einschleichen", "Bis 08.11. laufen die neuen Sätze (Fliegende am Di, 4. Arm-Satz am Mi, die Pump-Session) mit RIR 2. Ab 09.11. normal: Grundübungen RIR 1–2, Isolation im letzten Satz bis ans Versagen. Der Deload vom 09.11. ist gestrichen (zu wenig Einheiten davor) — nächster: Mexiko im Februar"],
   ["Lange Hebel: Maschinen vor Langhantel", "Mit langen Armen und Beinen limitieren Rücken und Schultern bei Langhantel-Kniebeuge, Kreuzheben vom Boden und Bankdrücken, bevor der Zielmuskel ausgelastet ist. Hack Squat, Beinpresse, RDL, KH- und Maschinendrücken, brustgestütztes Rudern: mehr Reiz bei weniger Ermüdung, und es schont die Schultern."],
   ["Gedehnte Position zählt", "Volle Amplitude, besonders unten bei Schrägbank und Fliegenden, oben beim Latzug, hinter dem Kopf beim Trizeps, unten bei den Schrägbank-Curls. Lange Gliedmassen verleiten zu halben Wiederholungen. Lieber 1 Platte leichter und ganz. Letzter Satz jeder Isolationsübung bis ans Versagen, dann 3–5 halbe Wiederholungen im gedehnten Bereich anhängen. Nur so weit, wie es schmerzfrei geht."],
   ["Jeden Satz loggen", "Gewicht und Wiederholungen in jeder Session eintragen, auch an miesen Tagen. Ohne Log keine doppelte Progression, und ohne Progression kein Wachstum."],
-  ["5. Einheit: Pump-Session (fix)", "Sa oder So, ~50 Min: Schrägbank-Maschine im Wechsel mit Latzug breit, Seitheben + Reverse Fly, Schrägbank-Curls + Trizeps überkopf am Kabel. Der dritte Reiz der Woche für Brust, Schultern und Arme. Zählt ins Wochen-Soll (5). Einmal pro Woche, nie am Montag. Fällt sie aus: nicht nachholen."],
-  ["60-Minuten-Fenster 07:15–08:15", "Um 08:15 ist Schluss. Die Slots stehen nach Wichtigkeit: was am Ende wegfällt, kostet am wenigsten. Wird es eng, den letzten Superset kürzen — nie die Pausen der Hauptübungen."],
+  ["5. Einheit: Oberkörper C (Samstag)", "~60 Min ohne Zeitdruck: Schrägbank-Maschine im Wechsel mit Latzug breit, Klimmzüge, Seitheben + Reverse Fly, Schrägbank-Curls + Trizeps überkopf. Der dritte Reiz der Woche für Brust, Rücken, Schultern und Arme. Zählt ins Wochen-Soll (5). Ausweichtag ist der Sonntag, nie der Montag."],
+  ["Zeitfenster am Morgen", "Di und Do 07:15–08:00 (Meeting um 09:00), Mi und Fr bis 08:15. Die Slots stehen nach Wichtigkeit: Was am Ende wegfällt, kostet am wenigsten. Wird es eng, den letzten Superset kürzen, nie die Pausen der Hauptübungen. Tempo bringen die Wechselsätze: beide Stationen vor dem ersten Satz reservieren."],
+  ["Wenn die Woche eng wird", "In dieser Reihenfolge streichen: zuerst Schwimmen, dann Freitag. Dienstag, Donnerstag und Samstag bleiben, sie tragen Brust, Rücken und Schultern. Zwei schlechte Nächte oder sinkende Gewichte: das Schwimmen durch einen Spaziergang ersetzen."],
+  ["Schwimmen und Fett", "30–40 Min verbrauchen rund 300 kcal. Das hilft der Ausdauer, den Schultern und dem Surfen. Abnehmen wirst du davon im Aufbau kaum: Ob Fett weggeht, entscheidet die Wochenbilanz beim Essen."],
   ["Wechselsatz", "Zwei Gegenspieler-Übungen abwechseln (Drücken ↔ Ziehen): Satz A, 60–75 Sek, Satz B, 60–75 Sek, wieder A. Jeder Muskel hat trotzdem ~3 Min Pause, der Block ist ~6 Min schneller. Gerät besetzt: nacheinander trainieren und den letzten Superset auf 2 Runden kürzen."],
   ["Doppelte Progression", "Alle Sätze am oberen Rand des Wiederholungsbereichs bei RIR 1–2 → nächste Einheit kleinste Steigerung (KH: nächstes Paar · Maschine: +1 Platte · sonst +1 Wdh). Nie Technik gegen Last tauschen."],
   ["RIR einfach erklärt", "RIR 2 = du hättest noch 2 saubere Wiederholungen geschafft. Einstellwoche RIR 3 · normale Wochen RIR 1–2 · letzte Woche vor Deload RIR 0–1 (ausser RDL: nie unter RIR 2)."],
@@ -1110,12 +1114,12 @@ const TRAINING_RULES = [
   ["Zeit knapp (<45 Min)", "Nur die Hauptblöcke, je 2 Arbeitssätze: Oberkörper = beide Wechselsätze, Unterkörper = Slots 1–4. Zählt als voller Trainingstag."],
   ["Autoregulation", "Miese Nacht/Hochstress-Tag → Pflichtteil = die Hauptblöcke à 2 Sätze, Rest optional. Fällt ein Morgen aus: am selben Abend die Kurzversion (~30 Min). Geht auch das nicht, am nächsten Tag normal nach Wochentag weiter."],
   ["V-Form: worauf es ankommt", "Breite kommt von der seitlichen Schulter und vom Lat, Tiefe von Brust und oberem Rücken. Alles andere darf langsamer wachsen."],
-  ["Seitheben: weiter ohne Verletzung", "Drei verschiedene Reize statt dreimal 12: Dienstag Summe der Wiederholungen steigern, Freitag leicht und langsam bis 20, Wochenende mit Drop-Satz. Technik: einarmig, Arm 20–30° vor dem Körper, nur bis Schulterhöhe, Schulter tief. Schwäche und Brennen sind das Ziel. Stechen im Gelenk, Schwung oder hochgezogene Schultern heisst: Satz fertig."],
-  ["Kraftziele bis Mexiko (04.02.)", "Alle Sätze: KH-Bank 26 kg × 10 · Schrägbank 26 kg × 9 · brustgestütztes Rudern 83 kg × 10 · Latzug breit 77 kg × 9 · Schulterdrücken 20 kg × 9 · Kabel-Seitheben 4.5 kg, 4 Sätze mit zusammen 56 Wdh. · Curls 14 kg × 8 · French Press 28 kg × 10. Jede Woche eine Wiederholung oder die kleinste Gewichtsstufe mehr."],
+  ["Seitheben: weiter ohne Verletzung", "Drei verschiedene Reize statt dreimal 12: Dienstag Summe der Wiederholungen steigern (4.5 kg → mit 625 g Zusatz → nächste Platte), Freitag 3.5 kg langsam bis 20, Samstag mit Drop-Satz. Technik: einarmig, Arm 20–30° vor dem Körper, nur bis Schulterhöhe, Schulter tief. Schwäche und Brennen sind das Ziel. Stechen im Gelenk, Schwung oder hochgezogene Schultern heisst: Satz fertig."],
+  ["Kraftziele bis Mexiko (04.02.)", "Alle Sätze: KH-Bank 26 kg × 10 · Schrägbank 26 kg × 9 · brustgestütztes Rudern 83 kg × 10 · Latzug breit 77 kg × 9 · Schulterdrücken 20 kg × 9 · Kabel-Seitheben 4.5 kg, 4 Sätze mit zusammen 56 Wdh., dann +625 g · Curls 14 kg × 8 · French Press 28 kg × 10. Jede Woche eine Wiederholung oder die kleinste Gewichtsstufe mehr."],
   ["Aufteilen erlaubt", "Eine Einheit darf in zwei kurze zerfallen: morgens die Hauptblöcke, abends 20 Min Arme und Schultern. Das baut bei gleich vielen Sätzen nicht mehr Muskel auf, aber jede Einheit, die so stattfindet statt ausfällt, zählt."],
   ["Beine: 2× pro Woche, aus gutem Grund", "Sie bringen Kraft, Proportion und Stand auf dem Brett. Der kurze Testosteron-Anstieg nach dem Beintraining lässt die Arme aber nicht schneller wachsen. Für dicke Arme zählen Armsätze, darum bleiben die Beine bei ~6 Sätzen pro Muskel."],
   ["Mexiko 05.–20.02.: halten statt aufbauen", "2–3× pro Woche ~35 Min im Beach Gym, am Morgen nach dem Surfen oder an wellenarmen Tagen. A: Drücken, Rudern, Curls, Trizeps, je 3 Sätze. B: Schrägdrücken oder Liegestütze, RDL oder Goblet Squat, Seitheben, Arme, je 2–3 Sätze. Paddeln belastet Schultern und Rücken schon stark: keine schweren Überkopf-Sätze. Gemahlene Oats mitnehmen, 2 Shakes pro Tag."],
-  ["Surf-Vorbereitung bis 04.02.", "1× pro Woche 20–30 Min Schwimmen (Kraul) und 2× pro Woche nach dem Training 3×8 Pop-ups. Mehr braucht es nicht."],
+  ["Surf-Vorbereitung bis 04.02.", "Jeden Montag um 16:00 Schwimmen (Kraul) und 2× pro Woche nach dem Training 3×8 Pop-ups. Mehr braucht es nicht."],
   ["Nach Mexiko (Woche ab 22.02.)", "Erste Woche 2 Sätze pro Übung und ~10 % weniger Last. Ab 01.03. wieder voll."],
   ["Schulter-Protokoll", "Nur schmerzfreie Range · neutrale Griffe bevorzugt · nichts hinter dem Nacken · langsame Exzentrik. Knacken ohne Schmerz = meist harmlos. Knacken MIT Schmerz: Übung stoppen, Winkel ändern, bei echtem Schmerz Physio."],
   ["Universalregeln Technik", "1) Die letzte Wiederholung sieht aus wie die erste — nur langsamer. 2) Der Zielmuskel ermüdet zuerst. 3) 3-Sekunden-Test: jede Wdh 3 s absenkbar, sonst ist es Ego. 4) 1×/Woche erste Hauptübung seitlich filmen."]
@@ -1126,8 +1130,8 @@ const PULLUP_PROJECT = {
   goal: "Ziel: 1 sauberer Klimmzug bis CP3 (Mai 27)",
   lines: [
     "Motor: Latzug-Progression Di + Do Richtung 70–80 kg × 8.",
-    "Spezifisch 2×/Woche, an beiden Oberkörper-Tagen: Negative (3–5 s ablassen, 2×3–5) oder Assisted-Maschine −25 → −10 kg.",
-    "Test: 1×/Monat am letzten Dienstag — nach drei freien Tagen am frischesten. Nach dem Warm-up, 1 Versuch strikt aus dem Hang.",
+    "Spezifisch 2×/Woche, am Mittwoch und am Samstag: Negative (3–5 s ablassen, 2×3–5) oder Assisted-Maschine −25 → −10 kg.",
+    "Test: 1×/Monat am letzten Mittwoch, nach dem Warm-up, 1 Versuch strikt aus dem Hang.",
     "Physik hilft: Jedes Kilo weniger im Cut = geschenkte Zugkraft. Realistisch: Februar–Mai. Der Tag kommt."
   ]
 };
@@ -1445,7 +1449,7 @@ const TIMING = [
   ["Hauptmahlzeiten", "Mittags ~12:00 und abends ~19:30. Um ~18:45 den Reiskocher einfüllen und starten, dann duschen. Das Abendessen ist der Treibstoff fürs Morgentraining: nicht auslassen und nicht auf 21:00 schieben."],
   ["2. Shake", "Ab Stufe 2, nachmittags um ~16:00 mit Wasser. Klappt es bei der Arbeit nicht: abends zum oder direkt nach dem Essen, wahlweise mit 250 ml Halbfettmilch. So ist er bis zum Abendessen verdaut und fällt nicht mehr weg, wenn es spät wird. Ohne Whey, Kreatin nur morgens."],
   ["Ruhetag", "Im Aufbau isst du jeden Tag gleich, die Oats auch am Ruhetag. Nur im Cut fällt am Ruhetag der Oats-Teil weg."],
-  ["Velo & Schwimmen", "Auf «Heute» eintragen — Modul V bzw. W erscheint automatisch, dosiert nach Phase."]
+  ["Velo & Schwimmen", "Auf «Heute» eintragen. Beim Velo erscheint Modul V automatisch. Schwimmen am Montag um 16:00: kein Extra, der 2. Shake kommt danach."]
 ];
 
 /* cat: fisch | fleisch | pflanzlich · typ: kalt | warm */
@@ -1702,7 +1706,7 @@ function modsForDay(k) {
   const p = phaseFor(k), n = NUT[p.nut || "bulk"];
   const list = p.mods.filter(m => !(m === "S" && sReserve(k)));
   if (S.velo && S.velo[k]) list.push("V");
-  if (S.swim && S.swim[k] && n.eat === "full") list.push("W");
+  if (S.swim && S.swim[k] && n.eat === "full" && k < MEAL_V5) list.push("W");   // seit 28.12. ist das Montagsschwimmen Teil der Woche und wird nicht extra gegessen
   if (p.id === "bulk" && nutFor(k).abend) list.push("A");
   return list;
 }
@@ -2185,7 +2189,7 @@ const GLOSSAR = {
   superset: { t: "Superset", cat: "train", fig: "superset", alias: ["Superset", "Supersets", "Superset-Runde"],
     short: "Zwei Übungen direkt hintereinander, ohne Pause dazwischen. Die Pause kommt erst nach beiden.",
     body: ["Spart Zeit, besonders bei leichteren Isolationsübungen für verschiedene Muskeln: Seitheben + Fliegende, Curls + Trizepsdrücken.", "Weil die Muskeln verschieden sind, leidet die Leistung kaum. Für sehr schwere Grundübungen sind normale Sätze besser.", "Nach der Runde 60–90 s Pause, dann die nächste Runde."],
-    plan: "In der Session steht «Superset mit Slot N». In der Pump-Session 60 s zwischen den Runden.",
+    plan: "In der Session steht «Superset mit Slot N». In Oberkörper C 60 s zwischen den Runden.",
     videos: [["SAME growth in HALF the time? (Superset Science Breakdown)", "https://www.youtube.com/watch?v=h1ORE68AMxY", "Englisch"]],
     read: ["What Is a Superset? Train Harder in Less Time", "https://www.strengthlog.com/what-is-a-superset/", "StrengthLog · Englisch"], see: ["wechsel", "compound"] },
   dprog: { t: "Doppelte Progression", cat: "train", fig: "dprog", alias: ["Doppelte Progression", "doppelte Progression", "doppelten Progression", "progressiert"],
@@ -2218,7 +2222,7 @@ const GLOSSAR = {
   freq: { t: "Frequenz", cat: "train", alias: ["Seitheben-Frequenz", "Frequenz"],
     short: "Wie oft pro Woche ein Muskel trainiert wird.",
     body: ["Dasselbe Wochen-Volumen auf 2–4 Tage verteilt wirkt besser als alles an einem Tag: Jeder Satz wird frischer gemacht, und der Muskel bekommt öfter ein Wachstumssignal.", "Kleine Muskeln, die sich schnell erholen (seitliche Schulter, Waden), vertragen hohe Frequenzen besonders gut."],
-    plan: "Seitheben 4× pro Woche (Di, Do, Fr, Pump-Session), Brust 3× (Di, Do, Pump-Session).", see: ["volume"] },
+    plan: "Seitheben 4× pro Woche (Di, Do, Fr, Sa), Brust 3× (Di, Do, Sa).", see: ["volume"] },
   autoreg: { t: "Autoregulation", cat: "train", alias: ["Autoregulation"],
     short: "Das Training an die Tagesform anpassen, statt den Plan stur durchzuziehen.",
     body: ["Schlecht geschlafen, viel Stress, krank in den Knochen: Pflicht sind die Hauptblöcke à 2 Sätze, der Rest ist optional.", "Gute Tage nicht überziehen: Das Ziel bleibt RIR 1–2, nicht Rekorde um jeden Preis.", "Fällt ein Morgen ganz aus: nicht nachholen, am nächsten Tag normal weiter."],
@@ -2240,8 +2244,8 @@ const GLOSSAR = {
     body: ["Die feste Bahn nimmt das Ausbalancieren weg. Du kannst näher ans Versagen gehen, ohne Partner.", "Weil die Bahn fix ist, entscheidet die Position der Bank oder der Füsse über die Bewegung: vor dem ersten Satz sauber einrichten.", "Die Stange wiegt je nach Gerät 5–20 kg. Auf dem Gerät oder beim Personal nachfragen und im Notizfeld festhalten."],
     see: ["kh"] },
   pump: { t: "Pump & Pump-Session", s: "Pump-Session", cat: "plan", alias: ["Pump-Session", "Pump"],
-    short: "Pump ist das pralle Gefühl, wenn sich beim Training Blut im Muskel staut. Die Pump-Session ist deine 5. Einheit am Wochenende.",
-    body: ["Pump zeigt, dass der Muskel gearbeitet hat, ist aber kein Garant fürs Wachstum. Entscheidend bleiben harte Sätze und Progression.", "Die Pump-Session: rund 45 Minuten Oberkörper, Sa oder So, einmal pro Woche, nie am Montag (am Dienstag ist Oberkörper schwer). Fällt sie aus: nicht nachholen."],
+    short: "Pump ist das pralle Gefühl, wenn sich beim Training Blut im Muskel staut. Oberkörper C am Samstag ist deine 5. Einheit am Wochenende.",
+    body: ["Pump zeigt, dass der Muskel gearbeitet hat, ist aber kein Garant fürs Wachstum. Entscheidend bleiben harte Sätze und Progression.", "Oberkörper C: rund 60 Minuten Oberkörper, Sa oder So, einmal pro Woche, nie am Montag (am Dienstag ist Oberkörper schwer). Fällt sie aus: nicht nachholen."],
     plan: "Der dritte Reiz der Woche für Brust, Schultern und Arme. Zählt ins Wochen-Soll (5).", see: ["freq", "volume"] },
   mvd: { t: "Minimum Viable Day", s: "MVD", cat: "plan", alias: ["Minimum Viable Day", "MVD"],
     short: "Die Mindestversion eines Tages, wenn alles schiefläuft. Nie null.",
@@ -2275,7 +2279,7 @@ const GLOSSAR = {
   trilong: { t: "Langer Trizepskopf", cat: "body", alias: ["Langer Trizepskopf", "langer Trizepskopf", "langen Trizepskopf", "Langen Trizepskopf"],
     short: "Der grösste der drei Trizeps-Köpfe. Er setzt am Schulterblatt an und wird gedehnt, wenn der Arm über dem Kopf ist.",
     body: ["Der Trizeps macht rund zwei Drittel des Oberarms aus. Für dicke Arme zählt er mehr als der Bizeps.", "Übungen mit dem Arm über oder hinter dem Kopf (French Press, Trizeps überkopf) dehnen den langen Kopf und lassen ihn am besten wachsen."],
-    plan: "French Press am Fr, Trizeps überkopf am Kabel in der Pump-Session (seit 28.10.). Beide dehnen den langen Kopf, überkopf am stärksten. Zwickt die Schulter überkopf: auch in der Pump-Session French Press.", see: ["stretch"] },
+    plan: "French Press am Fr, Trizeps überkopf am Kabel in Oberkörper C (seit 28.10.). Beide dehnen den langen Kopf, überkopf am stärksten. Zwickt die Schulter überkopf: auch in Oberkörper C French Press.", see: ["stretch"] },
   tall: { t: "Lange Hebel (2 m)", s: "Lange Hebel", cat: "body", alias: ["Lange Hebel", "lange Hebel", "langen Hebeln"],
     short: "Lange Arme und Beine sind lange Hebel: Dasselbe Gewicht wirkt schwerer, und der Bewegungsweg ist länger.",
     body: ["Bei Langhantel-Kniebeuge, Kreuzheben vom Boden und Bankdrücken limitieren dann oft Rücken und Schultern, bevor der Zielmuskel ausgelastet ist.", "Maschinen, Kurzhanteln und brustgestützte Übungen geben mehr Reiz bei weniger Ermüdung.", "Gleich viel Muskel wirkt auf langen Knochen flacher. Darum braucht es bei 2 m etwas mehr Masse für denselben Look."],
@@ -2284,7 +2288,7 @@ const GLOSSAR = {
   bulk: { t: "Aufbau (Lean Bulk) & Überschuss", s: "Aufbau", cat: "food", alias: ["Lean Bulk", "Kalorienüberschuss", "Überschusses", "Überschuss", "Aufbauphase", "Aufbau-Phase"],
     short: "Eine Phase mit leichtem Kalorienüberschuss, damit Muskeln wachsen, mit möglichst wenig Fett.",
     body: ["Muskelaufbau braucht Baumaterial und Energie. Ein kleiner Überschuss reicht: Zu viel wird Fett, zu wenig bremst das Wachstum.", "Faustregel: +0.25–0.5 % des Körpergewichts pro Woche. Mit mehr Trainingserfahrung oder wachsender Taille eher am unteren Rand oder darunter.", "Gesteuert wird über den 7-Tage-Ø der Waage, nicht über einzelne Tage."],
-    plan: "Aufbau 28.09.26–30.05.27: seit 27.12. +0.2–0.3 kg pro Woche Richtung Winter-Peak ~102 kg. Velo und Schwimmen werden voll zurückgegessen.",
+    plan: "Aufbau 28.09.26–30.05.27: seit 27.12. +0.2–0.3 kg pro Woche Richtung Winter-Peak ~102 kg. Lange Velotouren zurückessen.",
     videos: [["How Fast Should You be Gaining Weight While Bulking?", "https://www.youtube.com/watch?v=SEuKg858eNI", "Englisch"]],
     read: ["How to Bulk: The Complete Guide to Muscle Gain", "https://www.strengthlog.com/how-to-bulk/", "StrengthLog · Englisch"], see: ["avg7", "stufe", "glyco", "energy"] },
   cut: { t: "Cut, Mini-Cut & Polish-Cut", s: "Cut", cat: "food", alias: ["Mini-Cut", "Polish-Cut", "Sommer-Cut", "Kaloriendefizit", "Defizit", "Cut"],
@@ -2783,7 +2787,7 @@ function kbUsage(id) {
   const out = [], key = id.slice(2);
   KB_SESS.forEach(sk => {
     const s = SESSIONS[sk]; if (!s) return;
-    const d = s.day === "Sa oder So" ? "Pump-Session" : s.day.slice(0, 2);
+    const d = s.key === "px" ? "Sa" : s.day.slice(0, 2);
     if (kbIds(s.warmup, ["d", "e"]).indexOf(id) >= 0) out.push(d + " · Warm-up");
     s.slots.forEach((sl, i) => {
       if (id === "e:" + sl.ex) out.push(d + " · Slot " + (i + 1));
@@ -2947,7 +2951,7 @@ function bannersFor(k) {
   if (!APP.session && k >= "2026-12-14" && k <= "2026-12-27")
     h += `<div class="banner blue"><span class="ic">🍝</span><div><b>Neu: Leber-Pasta als Abendessen.</b> Eine 300-g-Packung Pouletleber ergibt 2 Portionen, eine am Kochabend und eine am nächsten Abend. Am Vorabend im Kühlschrank auftauen, immer ganz durchgaren und wegen Vitamin A höchstens eine Packung pro Woche. Rezept: Ernährung → Hauptmahlzeiten.</div></div>`;
   if (!APP.session && k >= "2026-12-27" && k <= "2027-01-17")
-    h += `<div class="banner blue"><span class="ic">🍛</span><div><b>Testphase 28.12.–17.01.</b> Jeden Tag ~3400 kcal: Quark, Morgen-Shake, 2. Shake um ~16:00 (120 g Oats mit Wasser, abends auch mit Halbfettmilch) und zwei Gerichte à ~1000 kcal. Täglich wiegen, abends ein Tipp auf «Heute alles nach Plan gegessen». Training: 5 Einheiten pro Woche, Fokus V-Form, kein Deload.</div></div>`;
+    h += `<div class="banner blue"><span class="ic">🍛</span><div><b>Testphase 28.12.–17.01.</b> Jeden Tag ~3400 kcal: Quark, Morgen-Shake, 2. Shake um ~16:00 (120 g Oats mit Wasser, abends auch mit Halbfettmilch) und zwei Gerichte à ~1000 kcal. Täglich wiegen, abends ein Tipp auf «Heute alles nach Plan gegessen». Training: Di und Do nur noch 45 Min, dafür Samstag ~60 Min. Montag 16:00 Schwimmen, Sonntag aktive Erholung.</div></div>`;
   if (!APP.session && k >= "2027-02-05" && k <= "2027-02-20")
     h += `<div class="banner aqua"><span class="ic">🏄</span><div><b>Mexiko: halten statt aufbauen.</b> 2–3× pro Woche ~35 Min Beach Gym genügen. Drücken, Rudern, Curls, Trizeps, dazu einmal Beine. Keine schweren Überkopf-Sätze, Paddeln reicht den Schultern. 2 Shakes pro Tag, Gewicht halten.</div></div>`;
   const p = phaseFor(k);
@@ -4665,7 +4669,7 @@ function vHome() {
   const yk = addDays(k, -1), yOpen = yk >= "2026-12-28" && !Object.values(S.mods[yk] || {}).some(Boolean) && !(+S.extra[yk] > 0);
   // Hero: gegessen vs. Tagesziel
   const planK = p.id === "bulk" ? STUFEN[curStufe()].kcal + " kcal pro Tag" : p.kcal;
-  const eatBack = nut.eat === "full" ? "Velo und Schwimmen werden voll zurückgegessen." : "Cut: beim Velo nur die Untergrenze zurückessen.";
+  const eatBack = nut.eat === "full" ? "Lange Velotouren zurückessen, Schwimmen nicht." : "Cut: beim Velo nur die Untergrenze zurückessen.";
   const hero = `<div class="card hero">
       <div class="row" style="gap:8px;margin-bottom:12px"><span class="chip blue">${esc(phaseLabel(p))}</span><span class="chip ghost">Woche ${wk}/${totalWk}${p.id === "bulk" ? " · Stufe " + curStufe() : ""}</span></div>
       <div class="lbl">Heute gegessen</div>
@@ -4703,7 +4707,7 @@ function vHome() {
       <div style="font-size:14px;color:var(--ink2);margin-top:2px">${esc(modLine(r))}</div>
       ${nextId === "T1" || nextId === "T2" ? `<div style="font-size:13px;color:var(--muted);margin-top:14px">Was hast du gegessen? Antippen trägt es ein.</div>${mealPickHtml(nextId, k)}` : nextId === "A" && shakePickHtml(k) ? `<div style="font-size:13px;color:var(--muted);margin-top:14px">Antippen trägt ihn ein.</div>${shakePickHtml(k)}` : `<button class="btn" data-mod="${nextId}">Abhaken</button>`}`;
     if (trainLate) {
-      const tTxt = sess ? `Training${sess.time ? " " + sess.time : ""} noch offen` : "Pump-Session noch offen";
+      const tTxt = sess ? `Training${sess.time ? " " + sess.time : ""} noch offen` : "Oberkörper C noch offen";
       next += `<div class="divider"></div>
       <div class="row" style="gap:10px">
         <div class="grow" style="font-size:13.5px;color:var(--muted)">${esc(tTxt)}</div>
@@ -4720,7 +4724,7 @@ function vHome() {
     if (id === "TRAIN" && !sess) {
       const r = restdayFor(k)[wd];
       const pxW = S.wo[k] && S.wo[k].sess === "px", pxBtn = pxW || (pxAllowed(k) && !pxDoneWeek(k));
-      return r ? `<div class="tlrow"><div class="d">Ruhetag</div><div class="l">${esc(r.title)}</div><div class="dt">${gx(r.lines.join(" · "))}</div>${pxBtn ? `<button class="minibtn blue" data-open-sess="px" style="margin-top:8px">${pxW && S.wo[k].done ? "Pump-Session ✓ ansehen ›" : isV4Week(k) ? "Pump-Session öffnen ›" : "Optional: Pump-Session öffnen ›"}</button>` : ""}</div>` : "";
+      return r ? `<div class="tlrow"><div class="d">${k >= MEAL_V5 && wd === 6 ? "Training" : k >= MEAL_V5 && wd === 1 ? "Aktiver Tag" : "Ruhetag"}</div><div class="l">${esc(r.title)}</div><div class="dt">${gx(r.lines.join(" · "))}</div>${pxBtn ? `<button class="minibtn blue" data-open-sess="px" style="margin-top:8px">${pxW && S.wo[k].done ? "Oberkörper C ✓ ansehen ›" : isV4Week(k) ? "Oberkörper C öffnen ›" : "Optional: Oberkörper C öffnen ›"}</button>` : ""}</div>` : "";
     }
     const done = isDone(id), isNext = id === nextId, cls = done ? "past" : isNext ? "next" : "";
     if (id === "TRAIN") return `<div class="tlrow ${cls}">
@@ -4800,7 +4804,7 @@ function vHome() {
       <div class="seg" style="margin-bottom:10px">${[["", "Keins"], ["kurz", "Kurz ≤90′"], ["lang", "Lang · Zürisee"]].map(o => `<button class="${vLvl === o[0] ? "on" : ""}" data-velo="${o[0]}">${o[1]}</button>`).join("")}</div>
       <div class="kv" style="border:none;padding:0 0 6px"><span class="k">🏊 Schwimmen</span></div>
       <div class="seg" style="margin-bottom:0">${[["0", "Nein"], ["1", "Ja · 20–30′"]].map(o => `<button class="${(swam ? "1" : "0") === o[0] ? "on" : ""}" data-swim="${o[0]}">${o[1]}</button>`).join("")}</div>
-      <div class="note">${nut.eat === "full" ? "Aufbau: Ausdauer-Kalorien voll zurückessen — das Zusatzmodul erscheint im Tagesablauf." : "Cut: beim Velo nur die Untergrenze zurückessen. Schwimmen ist im Cut eingerechnet."}</div>
+      <div class="note">${nut.eat === "full" ? "Aufbau: Beim Velo erscheint das Zusatzmodul im Tagesablauf. Schwimmen am Montag gehört zur Woche und braucht kein Extra-Essen." : "Cut: beim Velo nur die Untergrenze zurückessen. Schwimmen ist im Cut eingerechnet."}</div>
       ${hAusNote}
       ${svRow}
     </div>
@@ -4909,7 +4913,7 @@ function vTrain() {
 
   root.innerHTML = `
     ${ltitle("Training")}
-    <div class="lsub">${k < PLAN_SWITCH ? "5 Tage · KH, Maschinen & Kabel · verletzungsfrei zuerst" : "v4 · Oberkörper-Fokus · Di–Fr 07:15 + Pump-Session Sa oder So"}</div>
+    <div class="lsub">${k < PLAN_SWITCH ? "5 Tage · KH, Maschinen & Kabel · verletzungsfrei zuerst" : "v4 · Oberkörper-Fokus · Di–Fr 07:15 + Samstag"}</div>
     ${bannersFor(k)}
     <div class="card pad0">${rows}</div>${preview}${pxCard}
 
@@ -5045,7 +5049,7 @@ function vSession() {
     </div>
     ${slotHtml}
     <button class="btn ${wo.done ? "done" : ""}" id="finishbtn">${wo.done ? "✓ Session absolviert — stark!" : "Session abschliessen"}</button>
-    <div class="note" style="text-align:center;margin-bottom:10px">${sess.time ? "Um 08:15 ist Schluss. Zeit knapp? Die Hauptblöcke à 2 Sätze zählen als voller Trainingstag." : "Zeit knapp? Slots 1–3 à 2 Sätze zählen als voller Trainingstag."}</div>`;
+    <div class="note" style="text-align:center;margin-bottom:10px">${sess.time ? "Um " + (sess.dur === "45 Min" ? "08:00" : "08:15") + " ist Schluss. Zeit knapp? Die Hauptblöcke à 2 Sätze zählen als voller Trainingstag." : "Zeit knapp? Slots 1–3 à 2 Sätze zählen als voller Trainingstag."}</div>`;
 
   document.getElementById("back").addEventListener("click", () => { APP.session = null; APP.woDay = null; renderAll(); });
   root.querySelectorAll("[data-wonav]").forEach(b => b.addEventListener("click", () => {
@@ -5146,8 +5150,8 @@ function vFood() {
       body: "40 g Nüsse + 1 Banane — Office-Schublade. Kaloriendichte statt Volumen.<br>Seit 28.12. in allen Stufen Reserve: Zeigt die Energie-Karte «mehr essen», kommt die Energie zuerst über den 2. Shake; den Snack isst du nur, wenn das nicht reicht, und hakst ihn dann ab." },
     { id: "V", title: "V · Velo-Modul", meta: "an Velotagen", on: true, phase: n.eat === "full" ? "voll zurückessen" : "Cut: nur Untergrenze",
       body: "<b>Kurz (≤90′, Rolle, halbe Runde):</b> " + esc(vk.desc) + " — ≈" + fmtK(vk.kcal) + " kcal<br><b>Lang (ganze Zürisee-Runde):</b> " + esc(vl.desc) + " — ≈" + fmtK(vl.kcal) + " kcal<br><span class=\"note\">Eine lange Runde kostet dich ~1200–1600 kcal. Im Aufbau nicht nachgegessen = fast der ganze Wochen-Überschuss weg.</span>" },
-    { id: "W", title: "W · Schwimm-Modul", meta: n.eat === "full" ? "≈" + Math.round(n.oats * 3.7) + " kcal" : "im Cut eingerechnet", on: n.eat === "full", phase: "an Schwimmtagen im Aufbau",
-      body: "+" + n.oats + " g Oats in Wasser oder Quark. Deckt 20–30 Min lockeres Schwimmen (~250–350 kcal)." }
+    { id: "W", title: "W · Schwimm-Modul", meta: "kein Extra-Essen", on: false, phase: "bis 27.12.",
+      body: "Das Schwimmen am Montag ist fester Teil der Woche. Iss wie an jedem anderen Tag, den 2. Shake nach dem Schwimmen." }
   ];
   const modCards = cards.map(c => `<div class="card" style="padding:0${c.on ? "" : ";opacity:.55"}">
       <button class="row" data-modcard="${c.id}" style="width:100%;padding:13px 16px;text-align:left">
@@ -5633,7 +5637,7 @@ function openMeal(id) {
 function openPullTest() {
   openSheet(`
     <div class="sheettitle">Klimmzug-Monats-Test</div>
-    <div style="color:var(--muted);font-size:14px;margin-bottom:10px">Letzter Dienstag im Monat, nach dem Warm-up und vor dem ersten Satz. 1 Versuch, strikt aus dem Hang.</div>
+    <div style="color:var(--muted);font-size:14px;margin-bottom:10px">Letzter Mittwoch im Monat, nach dem Warm-up und vor dem ersten Satz. 1 Versuch, strikt aus dem Hang.</div>
     <div class="card">${["Noch nicht geschafft — nah dran", "Halber Weg hoch", "3/4 hoch", "1 SAUBERER KLIMMZUG! 🎉", "Mehrere!"].map(r => `<button class="btn ghost" data-pullres="${esc(r)}" style="margin-top:8px">${esc(r)}</button>`).join("")}</div>
     <button class="btn ghost" onclick="closeSheet()">Abbrechen</button>`);
   document.querySelectorAll("[data-pullres]").forEach(b => b.addEventListener("click", () => {
@@ -5744,7 +5748,7 @@ function buildExport() {
   lines.push("Gewicht 7-Tage-Ø: " + (a7 ? fmt1(a7) + " kg" : "—") + (prev7 ? " (Vorwoche " + fmt1(prev7) + ", Δ " + (a7 - prev7 > 0 ? "+" : "") + fmt1(a7 - prev7) + ")" : "") + " · Einträge " + ws.wDays + "/7");
   const waistK = Object.keys(S.waist).sort().filter(x => x >= ws.mon && x <= addDays(ws.mon, 6));
   lines.push("Taille: " + (waistK.length ? fmt1(S.waist[waistK[waistK.length - 1]]) + " cm" : "—"));
-  lines.push("Trainings: " + ws.trainDone + "/" + ws.trainTarget + (ws.bonus ? " + " + ws.bonus + " Pump-Session" : "") + " · Module: " + (ws.modPct != null ? ws.modPct + " % (" + ws.modHit + "/" + ws.modTot + ")" : "—"));
+  lines.push("Trainings: " + ws.trainDone + "/" + ws.trainTarget + (ws.bonus ? " + " + ws.bonus + " Oberkörper C" : "") + " · Module: " + (ws.modPct != null ? ws.modPct + " % (" + ws.modHit + "/" + ws.modTot + ")" : "—"));
   const mealTxt = sl => {
     const c = {}; let open = 0;
     ws.days.filter(d0 => d0 <= k).forEach(d0 => { if (!(S.mods[d0] && S.mods[d0][sl])) { open++; return; } const m = mealFor(d0, sl); c[m] = (c[m] || 0) + 1; });
