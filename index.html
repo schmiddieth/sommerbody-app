@@ -431,7 +431,7 @@ const PLAN = {
   physique: {
     ladder: [
       ["Start Aug. 26", "~75 kg", "93 kg @ ~19 % · FFMI ~19"],
-      ["Sommer 27", "~82–83 kg", "~100 kg @ ~17 % · V-Form: Schultern, Rücken, Brust, Arme"],
+      ["Sommer 27", "~77–79 kg", "~90–94 kg @ ~15–16 % · V-Form: Schultern, Rücken, Brust, Arme"],
       ["Sommer 28", "~83–85 kg", "deutlich breiter, Bauchmuskeln bei gutem Licht"],
       ["Sommer 29", "~86–88 kg", "nah dran"],
       ["2030", "~89–92 kg", "~101–104 kg @ ~11 % · das Zielbild"]
@@ -445,8 +445,8 @@ const PLAN = {
     ],
     ratio: 1.5
   },
-  /* Neues Ziel seit 27.12.2026 (Dimitris Wunsch): 97–100 kg im Sommer, so schwer wie sinnvoll. */
-  goal27: "Sommer 27: ~100 kg @ ~17 % · Schulter:Taille ≥ 1,45 · Winter-Peak ~102 kg",
+  /* Neues Ziel seit 28.12.2026 (Dimitris Entscheid): Look vor Gewicht, Mini-Cut ab 01.01.2027. Ersetzt das Ziel 97–100 kg vom 27.12. */
+  goal27: "Sommer 27: ~90–94 kg @ ~15–16 % · Schulter:Taille ≥ 1,45 · Look vor Gewicht",
   phases: [
     { id: "p0", name: "Setup", short: "Setup", from: "2026-08-10", to: "2026-08-16",
       kcal: "—", protein: "—", mods: ["Q", "PW", "T1", "T2"], nut: "cut",
@@ -459,16 +459,32 @@ const PLAN = {
     { id: "trans", name: "Übergang", short: "Übergang", from: "2026-09-21", to: "2026-09-27",
       kcal: "2790 → 3150 → 3500 kcal", protein: "~250 g Protein", mods: ["Q", "PW", "S", "T1", "T2"], nut: "bulk",
       desc: "Deload + Kalorien-Ramp: Topf mit 2 Tassen Reis, Shake 40/100, ab Do Snack S. +1–1.5 kg = Glykogen und Wasser, kein Fett." },
-    { id: "bulk", name: "Aufbau", short: "Aufbau", from: "2026-09-28", to: "2027-05-30",
+    { id: "bulk", name: "Aufbau", short: "Aufbau", from: "2026-09-28", to: "2026-12-31",
       kcal: "~2950–3620 kcal je nach Stufe", protein: "~200–230 g Protein", mods: ["Q", "PW", "S", "T1", "T2"], nut: "bulk",
       rate: [0.2, 0.3], targetW: [101, 103],
-      desc: "Bis 30.05.: Muskelaufbau zuerst, +0.2–0.3 kg/Wo → Winter-Peak ~102 kg. 28.12.–17.01. Testphase: jeden Tag gleich viel essen. 05.–20.02. Mexiko: Gewicht halten. Lange Velotouren zurückessen.",
+      desc: "28.09.–31.12.: Muskelaufbau mit Überschuss, von ~94 auf ~98 kg. Seit 01.01. läuft der Mini-Cut.",
       rule: "Stufenwechsel nach Regel, nie nach Gefühl: ab 18.01. 2 Wochen unter +0.15 kg/Wo → nächste Stufe · über +0.4 kg/Wo oder Taille über 97 cm → eine Stufe zurück. Immer auf dem 7-Tage-Ø." },
-    { id: "cut2", name: "Polish-Cut", short: "Polish-Cut", from: "2027-05-31", to: "2027-06-27",
-      kcal: "~2790 kcal Trainingstag · ~2500 Ruhetag", protein: "~240 g Protein", mods: ["Q", "PW", "T1", "T2"], nut: "cut",
-      rate: [-0.55, -0.45], targetW: [99, 101],
-      desc: "4 Wochen, −0.5 kg/Wo → ~100 kg @ ~17 %. Kalorien vor dem Start anhand des Gewichtsverlaufs neu festlegen. Bist du im Mai mit Taille und Look zufrieden, fällt der Cut weg.",
-      rule: "Anpassung analog Mini-Cut. Entscheidungen immer auf 7-Tage-Durchschnitten." },
+    /* Seit 01.01.2027 (Dimitris Entscheid): Fettabbau früher starten, beide Shakes behalten, Mittag und Abend kleiner (nut "mini" → MEALS_KLEIN). */
+    { id: "mini", name: "Mini-Cut", short: "Mini-Cut", from: "2027-01-01", to: "2027-01-31",
+      kcal: "~3000 kcal pro Tag", protein: "~205 g Protein", mods: ["Q", "PW", "T1", "T2"], nut: "mini",
+      rate: [-0.6, -0.4], targetW: [95, 96],
+      desc: "Fett verlieren, Muskeln halten: −0.5 kg/Wo, zusammen etwa −2 kg bis 31.01. Beide Shakes bleiben gross, nur Reis, Pasta und Quinoa werden weniger. Im Training die Gewichte halten.",
+      rule: "Ab Woche 2 mehr als 0.8 kg/Wo Verlust → bei einer Mahlzeit wieder 150 g Reis (+140 kcal). Sinkt die Kraft 2 Wochen lang in mehreren Übungen oder ist die Energie bei 1–2 von 5 → Cut beenden, zurück auf ~3400 kcal." },
+    { id: "hold", name: "Erhalt", short: "Erhalt", from: "2027-02-01", to: "2027-02-28",
+      kcal: "~3400 kcal", protein: "~205–215 g Protein", mods: ["Q", "PW", "S", "T1", "T2"], nut: "bulk",
+      rate: [-0.1, 0.1], targetW: [95, 96],
+      desc: "Gewicht halten, Teller wieder normal gross (150 g Reis). 05.–20.02. Surfen in Mexiko: nach Wasserzeit essen, 2–3× Beach Gym.",
+      rule: "Fällt der 7-Tage-Ø → eine Stufe hoch. Nach Mexiko zählt das Gewicht erst ab Do 25.02." },
+    { id: "lean", name: "Lean-Aufbau", short: "Lean-Aufbau", from: "2027-03-01", to: "2027-04-25",
+      kcal: "~3400 kcal", protein: "~205–215 g Protein", mods: ["Q", "PW", "S", "T1", "T2"], nut: "bulk",
+      rate: [0.05, 0.2], targetW: [95.5, 97],
+      desc: "Nahe am Erhalt Muskeln aufbauen: höchstens +0.2 kg/Wo. Im Training wieder steigern.",
+      rule: "Nur zunehmen, solange die Taille stabil bleibt und die Kraft steigt. Über +0.3 kg/Wo oder Taille steigt → eine Stufe zurück. Immer auf dem 7-Tage-Ø." },
+    { id: "cut2", name: "Sommer-Cut", short: "Sommer-Cut", from: "2027-04-26", to: "2027-06-27",
+      kcal: "~3000 kcal pro Tag", protein: "~205 g Protein", mods: ["Q", "PW", "T1", "T2"], nut: "mini",
+      rate: [-0.6, -0.5], targetW: [90, 94],
+      desc: "9 Wochen, −0.5 bis −0.6 kg/Wo → ~90–94 kg @ ~15–16 %. Gleiche kleine Teller wie im Mini-Cut. Kalorien vor dem Start anhand des Gewichtsverlaufs prüfen.",
+      rule: "Gleiche Regeln wie im Mini-Cut. Entscheidungen immer auf dem 7-Tage-Ø." },
     { id: "summer", name: "Sommer", short: "Sommer", from: "2027-06-28", to: "2027-12-31",
       kcal: "~3060 kcal (Erhalt)", protein: "~250 g Protein", mods: ["Q", "PW", "T1", "T2"], nut: "bulk",
       desc: "Halten & geniessen: Aufbau Stufe 1 ohne S. Viel Velo heisst mehr essen, sonst rutschst du ins Defizit." }
@@ -482,10 +498,12 @@ const PLAN = {
     { date: "2026-09-27", label: "CP1 · Aufbau-Start", detail: "Fotos 5 Posen, Umfänge, Taille, Plan-Review" },
     { date: "2026-10-26", label: "seca-Scan #2", detail: "6-Monats-Fenster im Gym nutzen" },
     { date: "2026-12-27", label: "CP2 · Aufbau-Halbzeit", detail: "Fotos, Umfänge, Plan-Review: erledigt" },
-    { date: "2027-01-17", label: "Testphase · Auswertung", detail: "Taille messen, Backup senden, Kalorien festlegen" },
-    { date: "2027-01-31", label: "CP2b · Vor Mexiko", detail: "Fotos, Umfänge, Stufe prüfen" },
-    { date: "2027-05-24", label: "CP3 · Winter-Peak", detail: "Aufbau-Ende, seca-Scan #3, Entscheid Cut ja/nein" },
-    { date: "2027-06-28", label: "CP4 · Meilenstein 1", detail: "~100 kg @ ~17 % — Sommer!" }
+    { date: "2027-01-03", label: "Mini-Cut · Startbild", detail: "Fotos, Gewicht und Taille" },
+    { date: "2027-01-10", label: "Mini-Cut · 1. Kontrolle", detail: "Mindestens 5 Wägungen, Taille, Kraft: stimmt das Tempo?" },
+    { date: "2027-01-31", label: "CP2b · Mini-Cut-Ende, vor Mexiko", detail: "Fotos, Umfänge, Taille. Ab 01.02. wieder normale Teller" },
+    { date: "2027-04-25", label: "Aufbau-Ende", detail: "Fotos, Umfänge, Kalorien für den Sommer-Cut festlegen" },
+    { date: "2027-05-03", label: "CP3 · seca-Scan #3", detail: "Muskel und Fett gegen November vergleichen" },
+    { date: "2027-06-28", label: "CP4 · Meilenstein 1", detail: "~90–94 kg @ ~15–16 % — Sommer!" }
   ],
   monthly: "Monats-Ritual: Fotos (gleiche 5 Posen/Ort/Licht) + Umfänge (Arm, Brust, Oberschenkel). Vergleich Monat vs. Monat, nie Tag vs. Tag.",
   mvd: "Minimum Viable Day: 3 Übungen à 2 Sätze ODER 20 Min Spazieren + Protein-Ziel + Schlafenszeit halten. Nie null.",
@@ -530,7 +548,7 @@ const RECOVERY = {
         "Letzter Gang mind. 1.5–2 h vor dem Schlafengehen — am Mo-Abend also bis ~20:00 fertig.",
         "Wirkung: Verspannungen (Schulter/Nacken), Entspannung, Schlafqualität am Folgetag."
       ], timer: { type: "sauna", label: "Sauna-Gang starten", min: 10 } },
-    { id: "swim", icon: "🏊", name: "Schwimmen", freq: "Aufbau: jeden Montag 16:00 · Cut: 2×/Woche",
+    { id: "swim", icon: "🏊", name: "Schwimmen", freq: "jeden Montag 16:00",
       lines: [
         "30–40 Min locker, mehrheitlich Kraul — Zone 2, Tempo «könnte nebenbei reden». Am Dienstag ist Oberkörper schwer: Die Schultern sollen nicht müde sein.",
         "Deine alte Superkraft: schultermobilisierend, gelenkschonend.",
@@ -588,7 +606,7 @@ const RECOVERY = {
   evening: {
     title: "Abend-Routine (Schlaf-Anker 22:15 / 06:30)",
     steps: [
-      ["18:45", "Reiskocher einfüllen und starten, duschen. Um ~19:30 essen, damit der Bauch zum Schlafen leer ist."],
+      ["18:45", "Abendessen kochen oder aufwärmen. Um ~19:30 essen, damit der Bauch zum Schlafen leer ist."],
       ["21:15", "Brain-Dump: 5 Min Notizbuch — Sorgen + Top-3 für morgen rauskippen. Danach Handy in die Küche (Wecker separat), Sporttasche an die Tür."],
       ["21:45", "Abschalten: Licht dimmen, lesen oder 4-7-8-Atmung. Schlafzimmer kühl (17–19 °C), dunkel."],
       ["22:15", "Licht aus — auch am Wochenende (±30 Min). Ziel: 7 h 45 – 8 h 30 Schlaf."],
@@ -601,7 +619,7 @@ const RECOVERY = {
 const SUNDAY = {
   title: "Sonntag-System (90 Min, heilig)",
   items: [
-    "Reiskocher-Gericht kochen (4 Boxen: 2 Kühlschrank, 2 Gefrierfach) — am Mi folgt das zweite",
+    "Reisgericht kochen (4 Boxen: 2 Kühlschrank, 2 Gefrierfach) — am Mi folgt das zweite",
     "Wochen-Review in der App (15 Min): Ø-Gewicht vs. Ziel, Adhärenz, Anpassungsregel prüfen",
     "Woche planen: 5 Trainings (Di–Fr 07:15 + Samstag) + Schwimmen Mo 16:00 + 3× NSDR + Sonntag-System in den Kalender",
     "Taille messen (Nabel) und eintragen",
@@ -1096,6 +1114,7 @@ function pxPending(k) { return isV4Week(k) && pxAllowed(k) && !pxDoneWeek(k) && 
 
 /* 28.12.2026: Arme von 11 auf 14 Sätze, Mexiko-Block, Kurzversion am Abend */
 const TRAINING_RULES = [
+  ["Im Mini-Cut: Gewichte halten (01.–31.01.)", "Schwer trainieren ist jetzt der wichtigste Muskelschutz. Gleiche Gewichte und gleiche Wiederholungen wie Ende Dezember, 1–2 Wiederholungen Reserve, alle 5 Einheiten. Nicht auf leichte Gewichte mit vielen Wiederholungen wechseln. Steigerungen sind ein Bonus. Fällt die Kraft 2 Wochen lang in mehreren Übungen, isst du wieder mehr."],
   ["Oberkörper-Fokus (Training v4)", "Bis Mai hat der Oberkörper Vorrang: Brust ~17, seitliche Schulter ~16, Rücken ~21, Bizeps und Trizeps je ~14 harte Sätze pro Woche, verteilt auf drei Tage (Di, Do, Sa) plus die Arme am Mi und Fr. Bei 2 m wirkt dieselbe Muskelmasse flacher: Schultern, Brust und Arme machen den Look. Die Beine halten mit ~6 Sätzen pro Muskel ihre Masse, solange du nah ans Versagen gehst. Die frei werdende Erholung fliesst in den Oberkörper."],
   ["Neue Sätze einschleichen", "Bis 08.11. laufen die neuen Sätze (Fliegende am Di, 4. Arm-Satz am Mi, die Pump-Session) mit RIR 2. Ab 09.11. normal: Grundübungen RIR 1–2, Isolation im letzten Satz bis ans Versagen. Der Deload vom 09.11. ist gestrichen (zu wenig Einheiten davor) — nächster: Mexiko im Februar"],
   ["Lange Hebel: Maschinen vor Langhantel", "Mit langen Armen und Beinen limitieren Rücken und Schultern bei Langhantel-Kniebeuge, Kreuzheben vom Boden und Bankdrücken, bevor der Zielmuskel ausgelastet ist. Hack Squat, Beinpresse, RDL, KH- und Maschinendrücken, brustgestütztes Rudern: mehr Reiz bei weniger Ermüdung, und es schont die Schultern."],
@@ -1104,7 +1123,7 @@ const TRAINING_RULES = [
   ["5. Einheit: Oberkörper C (Samstag)", "~60 Min ohne Zeitdruck: Schrägbank-Maschine im Wechsel mit Latzug breit, Klimmzüge, Seitheben + Reverse Fly, Schrägbank-Curls + Trizeps überkopf. Der dritte Reiz der Woche für Brust, Rücken, Schultern und Arme. Zählt ins Wochen-Soll (5). Ausweichtag ist der Sonntag, nie der Montag."],
   ["Zeitfenster am Morgen", "Di und Do 07:15–08:00 (Meeting um 09:00), Mi und Fr bis 08:15. Die Slots stehen nach Wichtigkeit: Was am Ende wegfällt, kostet am wenigsten. Wird es eng, den letzten Superset kürzen, nie die Pausen der Hauptübungen. Tempo bringen die Wechselsätze: beide Stationen vor dem ersten Satz reservieren."],
   ["Wenn die Woche eng wird", "In dieser Reihenfolge streichen: zuerst Schwimmen, dann Freitag. Dienstag, Donnerstag und Samstag bleiben, sie tragen Brust, Rücken und Schultern. Zwei schlechte Nächte oder sinkende Gewichte: das Schwimmen durch einen Spaziergang ersetzen."],
-  ["Schwimmen und Fett", "30–40 Min verbrauchen rund 300 kcal. Das hilft der Ausdauer, den Schultern und dem Surfen. Abnehmen wirst du davon im Aufbau kaum: Ob Fett weggeht, entscheidet die Wochenbilanz beim Essen."],
+  ["Schwimmen und Fett", "30–40 Min verbrauchen rund 300 kcal. Das hilft der Ausdauer, den Schultern und dem Surfen. Abnehmen wirst du davon allein kaum: Ob Fett weggeht, entscheidet die Wochenbilanz beim Essen."],
   ["Wechselsatz", "Zwei Gegenspieler-Übungen abwechseln (Drücken ↔ Ziehen): Satz A, 60–75 Sek, Satz B, 60–75 Sek, wieder A. Jeder Muskel hat trotzdem ~3 Min Pause, der Block ist ~6 Min schneller. Gerät besetzt: nacheinander trainieren und den letzten Superset auf 2 Runden kürzen."],
   ["Doppelte Progression", "Alle Sätze am oberen Rand des Wiederholungsbereichs bei RIR 1–2 → nächste Einheit kleinste Steigerung (KH: nächstes Paar · Maschine: +1 Platte · sonst +1 Wdh). Nie Technik gegen Last tauschen."],
   ["RIR einfach erklärt", "RIR 2 = du hättest noch 2 saubere Wiederholungen geschafft. Einstellwoche RIR 3 · normale Wochen RIR 1–2 · letzte Woche vor Deload RIR 0–1 (ausser RDL: nie unter RIR 2)."],
@@ -1115,7 +1134,7 @@ const TRAINING_RULES = [
   ["Autoregulation", "Miese Nacht/Hochstress-Tag → Pflichtteil = die Hauptblöcke à 2 Sätze, Rest optional. Fällt ein Morgen aus: am selben Abend die Kurzversion (~30 Min). Geht auch das nicht, am nächsten Tag normal nach Wochentag weiter."],
   ["V-Form: worauf es ankommt", "Breite kommt von der seitlichen Schulter und vom Lat, Tiefe von Brust und oberem Rücken. Alles andere darf langsamer wachsen."],
   ["Seitheben: weiter ohne Verletzung", "Drei verschiedene Reize statt dreimal 12: Dienstag Summe der Wiederholungen steigern (4.5 kg → mit 625 g Zusatz → nächste Platte), Freitag 3.5 kg langsam bis 20, Samstag mit Drop-Satz. Technik: einarmig, Arm 20–30° vor dem Körper, nur bis Schulterhöhe, Schulter tief. Schwäche und Brennen sind das Ziel. Stechen im Gelenk, Schwung oder hochgezogene Schultern heisst: Satz fertig."],
-  ["Kraftziele bis Mexiko (04.02.)", "Alle Sätze: KH-Bank 26 kg × 10 · Schrägbank 26 kg × 9 · brustgestütztes Rudern 83 kg × 10 · Latzug breit 77 kg × 9 · Schulterdrücken 20 kg × 9 · Kabel-Seitheben 4.5 kg, 4 Sätze mit zusammen 56 Wdh., dann +625 g · Curls 14 kg × 8 · French Press 28 kg × 10. Jede Woche eine Wiederholung oder die kleinste Gewichtsstufe mehr."],
+  ["Kraftziele bis Mexiko (04.02.)", "Im Mini-Cut ein Bonus, kein Muss. Alle Sätze: KH-Bank 26 kg × 10 · Schrägbank 26 kg × 9 · brustgestütztes Rudern 83 kg × 10 · Latzug breit 77 kg × 9 · Schulterdrücken 20 kg × 9 · Kabel-Seitheben 4.5 kg, 4 Sätze mit zusammen 56 Wdh., dann +625 g · Curls 14 kg × 8 · French Press 28 kg × 10. Jede Woche eine Wiederholung oder die kleinste Gewichtsstufe mehr."],
   ["Aufteilen erlaubt", "Eine Einheit darf in zwei kurze zerfallen: morgens die Hauptblöcke, abends 20 Min Arme und Schultern. Das baut bei gleich vielen Sätzen nicht mehr Muskel auf, aber jede Einheit, die so stattfindet statt ausfällt, zählt."],
   ["Beine: 2× pro Woche, aus gutem Grund", "Sie bringen Kraft, Proportion und Stand auf dem Brett. Der kurze Testosteron-Anstieg nach dem Beintraining lässt die Arme aber nicht schneller wachsen. Für dicke Arme zählen Armsätze, darum bleiben die Beine bei ~6 Sätzen pro Muskel."],
   ["Mexiko 05.–20.02.: halten statt aufbauen", "2–3× pro Woche ~35 Min im Beach Gym, am Morgen nach dem Surfen oder an wellenarmen Tagen. A: Drücken, Rudern, Curls, Trizeps, je 3 Sätze. B: Schrägdrücken oder Liegestütze, RDL oder Goblet Squat, Seitheben, Arme, je 2–3 Sätze. Paddeln belastet Schultern und Rücken schon stark: keine schweren Überkopf-Sätze. Gemahlene Oats mitnehmen, 2 Shakes pro Tag."],
@@ -1149,13 +1168,15 @@ const MODULES = {
   S:  { name: "Energie-Snack", time: "Office", phase: "nur Aufbau" },
   V:  { name: "Velo-Modul", time: "ums Velo", phase: "an Velotagen" },
   W:  { name: "Schwimm-Modul", time: "danach", phase: "an Schwimmtagen im Aufbau" },
-  A:  { name: "2. Shake", time: "nachmittags · ~16:00", phase: "Aufbau ab Stufe 2" }
+  A:  { name: "2. Shake", time: "nachmittags · ~16:00", phase: "jeden Tag" }
 };
 
 /* Phasen-Profile: Shake (g), Reis pro Topf-Charge (Tassen), Topf-Portion, Zurückessen */
 const NUT = {
   cut:  { whey: 30, oats: 75, reis: "1.5", T: { kcal: 1005, p: 72 }, eat: "partial" },
-  bulk: { whey: 30, oats: 100, reis: "2", T: { kcal: 1120, p: 74 }, eat: "full" }
+  bulk: { whey: 30, oats: 100, reis: "2", T: { kcal: 1120, p: 74 }, eat: "full" },
+  /* Mini-Cut ab 01.01.2027: jeden Tag gleich (daily), beide Shakes mit 120 g Oats, kleine Teller. milkAlt = 2. Shake mit Halbfettmilch bei gleichen Kalorien */
+  mini: { whey: 30, oats: 120, reis: "1.5", T: { kcal: 1005, p: 72 }, eat: "partial", daily: true, abend: { whey: 0, oats: 120 }, milkAlt: { whey: 0, oats: 80, milk: 300, half: 1 } }
 };
 /* Frühstück, wie Dimitri es isst (gemeldet 22.10.2026): 500 g Magerquark (Lidl) + Shake mit 100 g gemahlenen Oats und 30 g nu3 Whey mit Kreatin.
    Im Aufbau jeden Tag gleich, auch am Ruhetag. Quark pur: ~66 kcal / 12 g Protein pro 100 g. */
@@ -1192,12 +1213,12 @@ function stufeKcal(st, k) {
   return +String(STUFEN[st].kcal).replace(/\D/g, "");
 }
 const STUFEN_TABLE = [
-  ["cut1", "Mini-Cut", "1.5 Tassen · Shake 30/75", "~2790"],
+  ["mini", "Mini-Cut · bis 31.01.", "kleine Teller (110 g Reis) · 2 Shakes à 120 g Oats", "~3000"],
   ["bulk1", "Aufbau Stufe 1 · Basis", "Quark + Frühstücks-Shake 30/120 · 2 Hauptmahlzeiten", "~2950"],
   ["bulk2", "Aufbau Stufe 2 · 2. Shake", "+ 2. Shake: 80 g Oats", "~3250"],
   ["bulk3", "Aufbau Stufe 3 · Doppel-Shake", "+ 2. Shake: 120 g Oats", "~3400"],
   ["bulk4", "Aufbau Stufe 4 · XL", "+ 2. Shake: 150 g Oats + 250 ml Halbfettmilch", "~3620"],
-  ["cut2", "Polish-Cut", "1.5 Tassen · Shake 30/75", "~2790"],
+  ["cut2", "Sommer-Cut · ab 26.04.", "wie im Mini-Cut", "~3000"],
   ["summer", "Sommer", "2 Tassen · Shake 30/100 · ohne S", "~3060"]
 ];
 
@@ -1272,7 +1293,7 @@ const MEALS = {
     steps: ["Ofen auf 200 °C. Quinoa im feinen Sieb spülen, bis es nicht mehr schäumt (sonst bitter).", "Quinoa mit Wasser und Bouillon im grössten Topf aufkochen, zugedeckt 15 Min köcheln, 5 Min ziehen lassen. Auf einem grossen Blech (oder zwei) auskühlen.",
       "Parallel: Poulet mit Paprika, ½ TL Kreuzkümmel, Salz und Pfeffer einreiben, 20–24 Min in den Ofen bis 74 °C Kerntemperatur. Lauwarm würfeln.", "Edamame 3 Min in Salzwasser blanchieren, kalt abschrecken.",
       "Peperoni und Gurke würfeln. Dressing verquirlen.", "Alles mischen und auf 6 Boxen verteilen, Ziegenkäse drüberbröseln.", "Innert 1 h in den Kühlschrank. Box 5 und 6 ohne Gurke einfrieren (Gurke frisch dazu)."],
-    tips: [["In der Testphase bis 17.01.", "Diese Box hat ~825 statt ~1000 kcal. Iss 30 g Cashews dazu und trag 175 kcal als Extra ein."], ["Seit 15.11.: 6 Boxen", "Deine Version mit 900 g Quinoa und Ziegenkäse: kleinere Box als bisher (~825 statt ~1035 kcal). Fehlt Energie, kommt sie über den 2. Shake."], ["Box 5 und 6", "Gekochtes Poulet und Quinoa halten im Kühlschrank 4 Tage. Box 5 und 6 deshalb ohne Gurke einfrieren und am Vorabend in den Kühlschrank legen, die Gurke frisch dazu."], ["Fisch-Variante", "Poulet durch 400 g gekochte Crevetten oder 3 Dosen Thon in Wasser ersetzen."], ["Mehr Energie", "Dressing ×1.5 (40 g Olivenöl): +25 kcal pro Box. Oder 30 g Kürbiskerne drüber: +30 kcal pro Box."]] },
+    tips: [["Kleiner als die Reisgerichte", "Diese Box hat ~825 statt ~1000 kcal. Iss 30 g Cashews dazu und trag 175 kcal als Extra ein."], ["Seit 15.11.: 6 Boxen", "Deine Version mit 900 g Quinoa und Ziegenkäse: kleinere Box als bisher (~825 statt ~1035 kcal). Fehlt Energie, kommt sie über den 2. Shake."], ["Box 5 und 6", "Gekochtes Poulet und Quinoa halten im Kühlschrank 4 Tage. Box 5 und 6 deshalb ohne Gurke einfrieren und am Vorabend in den Kühlschrank legen, die Gurke frisch dazu."], ["Fisch-Variante", "Poulet durch 400 g gekochte Crevetten oder 3 Dosen Thon in Wasser ersetzen."], ["Mehr Energie", "Dressing ×1.5 (40 g Olivenöl): +25 kcal pro Box. Oder 30 g Kürbiskerne drüber: +30 kcal pro Box."]] },
   /* Seit 28.12.2026: mit Poulet und halbem Glas Pesto, so wie Dimitri sie isst (vorgekocht, 2 Portionen).
      Pro Portion: 200 g Pasta (710 / 25 P) · 120 g Poulet (132 / 28) · 95 g Pesto (190 / 2). */
   pasta: { name: "Pasta mit Poulet", short: "Pasta", full: "Pasta mit Poulet & Pesto alla Calabrese", portions: 2, unit: ["Portion", "Portionen"], typ: "warm", time: "20 Min",
@@ -1338,6 +1359,43 @@ const MEALS = {
       ["Immer ganz durchgaren", "Pouletleber kann Campylobacter tragen. Nie rosa essen wie ein Kalbsleberli: Das grösste Stück muss innen graubraun sein."],
       ["Mit Parmesan", "20 g pro Portion: +80 kcal, +7 g Protein."], ["Ohne Spinat", "−25 kcal, dann näher an Aglio e Olio. Mit Spinat ist Gemüse dabei."]] }
 };
+/* Kleine Teller für Mini-Cut und Sommer-Cut (Dimitris Wunsch vom 01.01.2027): Nur Reis, Pasta, Quinoa und Gnocchi werden weniger, Fleisch, Tofu und Gemüse bleiben.
+   Gerechnet aus MEALS: Basmati 350 kcal / 8 g P / 78 g KH pro 100 g · Pasta 355 / 12.5 / 72 · Quinoa 365 / 14 / 64 · Gnocchi 155 / 3.2 / 33.
+   Der Reiskocher kommt erst Ende Januar: Die Schritte sind darum für den normalen Topf, der Reiskocher steht im ersten Tipp. */
+const POT_TIPS = (rk, one) => [["Mit Reiskocher", rk], ["Frisch, 1 Portion", one], ["Zu fest oder zu nass?", "Beim nächsten Mal 50 ml mehr oder weniger Wasser."], ["Aufwärmen ohne Mikrowelle", "In der Pfanne mit einem Schluck Wasser und Deckel, bis alles dampfend heiss ist."]];
+const RK_TXT = "Nichts anbraten: Reis, Flüssigkeit und Würze unten, rohes Fleisch in einer Lage und Gemüse obendrauf, Programm WHITE (~40 Min). Gleiche Mengen. Rohes Fleisch nie mit Timer stehen lassen.";
+const MEALS_KLEIN = {
+  curry: { kcal: 885, p: 43, kh: 98, time: "20 Min Arbeit + 25 Min im Topf",
+    ing: ["440 g Basmatireis (roh) · 110 g pro Box", "500 g Pouletschenkel ohne Haut und Knochen", "1 Dose Kokosmilch (400 ml) · 215 ml Wasser", "60 g rote Thai-Currypaste (4 EL gestrichen)", "500 g TK-Broccoli", "1 EL Sojasauce", "60 g Cashews · 1 Limette zum Schluss"],
+    steps: ["Poulet in 2 cm grosse Stücke schneiden und im Topf (mind. 5 L) 4–5 Min rundum anbraten.", "Gewaschenen Reis, Kokosmilch, Wasser, Currypaste und Sojasauce einrühren, Broccoli gefroren obendrauf. Aufkochen.", "Deckel drauf, 15 Min auf kleinster Stufe, dann 10 Min neben dem Herd ziehen lassen. Deckel zu lassen.", "Grösstes Pouletstück aufschneiden: innen weiss, kein rosa Saft (74 °C). Sonst 5 Min länger.", "Umrühren, Limettensaft und Cashews dazu. Auf 4 Boxen verteilen und innert 1 h kühlen."],
+    tips: POT_TIPS(RK_TXT, "110 g Reis, 125 g Poulet, 100 ml Kokosmilch, 55 ml Wasser, 15 g Paste, 125 g Broccoli, 15 g Cashews. Kleiner Topf, gleiche Zeiten.") },
+  ingwer: { kcal: 870, p: 51, kh: 95, time: "20 Min Arbeit + 25 Min im Topf",
+    ing: ["440 g Basmatireis (roh) · 110 g pro Box", "600 g Pouletschenkel ohne Haut und Knochen", "620 ml Wasser · 2 TL Hühnerbouillon", "300 g Edamame, geschält (TK)", "40 g Ingwer, in Scheiben · 4 Knoblauchzehen, zerdrückt", "40 g Sesamöl (4 EL) · 60 g Sojasauce (4 EL)", "60 g Cashews · 1 Gurke und Chilisauce zum Servieren"],
+    steps: ["Poulet in 2 cm grosse Stücke schneiden und in der Hälfte des Sesamöls im Topf (mind. 5 L) 4–5 Min anbraten. Ingwer und Knoblauch 1 Min mitbraten.", "Gewaschenen Reis, Wasser und Bouillon einrühren, Edamame darüber. Aufkochen.", "Deckel drauf, 15 Min auf kleinster Stufe, dann 10 Min neben dem Herd ziehen lassen. Deckel zu lassen.", "Grösstes Pouletstück aufschneiden: innen weiss, kein rosa Saft (74 °C). Sonst 5 Min länger.", "Ingwerscheiben herausnehmen, Sojasauce und restliches Sesamöl unterrühren, Cashews darüber. Auf 4 Boxen verteilen und innert 1 h kühlen. Gurke frisch dazu."],
+    tips: POT_TIPS(RK_TXT, "110 g Reis, 150 g Poulet, 155 ml Wasser, ½ TL Bouillon, 75 g Edamame, 10 g Ingwer, 1 Knoblauchzehe, je 1 EL Sesamöl und Sojasauce, 15 g Cashews. Kleiner Topf, gleiche Zeiten.") },
+  kimchi: { kcal: 855, p: 51, kh: 104, time: "20 Min Arbeit + 25 Min im Topf",
+    ing: ["440 g Basmatireis (roh) · 110 g pro Box", "500 g Rindsgeschnetzeltes, dünn", "550 ml Wasser", "80 g Sojasauce (5 EL) · 40 g Honig (2 EL) · 55 g Sesamöl (5–6 EL)", "3 Knoblauchzehen, gepresst", "300 g TK-Erbsen", "4 Eier (1 pro Box) · 300 g Kimchi, erst beim Essen"],
+    steps: ["Rind mit Knoblauch in der Hälfte des Sesamöls im Topf (mind. 5 L) 2–3 Min scharf anbraten.", "Gewaschenen Reis, Wasser, Sojasauce und Honig einrühren, Erbsen gefroren obendrauf. Aufkochen.", "Deckel drauf, 15 Min auf kleinster Stufe, dann 10 Min neben dem Herd ziehen lassen. Deckel zu lassen. Eier separat 10 Min hart kochen.", "Prüfen, ob das Fleisch durch ist. Restliches Sesamöl unterrühren.", "Auf 4 Boxen verteilen und innert 1 h kühlen. Eier ungeschält separat in den Kühlschrank, nicht einfrieren. Ei und Kimchi erst nach dem Aufwärmen dazu."],
+    tips: POT_TIPS(RK_TXT, "110 g Reis, 125 g Rind, 140 ml Wasser, gut 1 EL Sojasauce, 2 TL Honig, 1 EL Sesamöl, 75 g Erbsen, 1 Ei, 75 g Kimchi. Kleiner Topf, gleiche Zeiten.") },
+  erdnuss: { kcal: 845, p: 43, kh: 98, time: "10 Min Arbeit + 25 Min im Topf",
+    ing: ["440 g Basmatireis (roh) · 110 g pro Box", "500 g Räuchertofu", "590 ml Wasser", "500 g TK-Asia-Gemüse", "120 g Erdnussmus, ungesüsst", "60 g Sojasauce (4 EL) · Saft von 1 Limette · Chili nach Lust"],
+    steps: ["Gewaschenen Reis und Wasser in den Topf (mind. 5 L) geben. Tofu würfeln, mit dem gefrorenen Gemüse obendrauf. Aufkochen.", "Deckel drauf, 15 Min auf kleinster Stufe, dann 10 Min neben dem Herd ziehen lassen. Deckel zu lassen.", "Erdnussmus, Sojasauce, Limettensaft und 100 ml heisses Wasser glatt rühren.", "Sauce unter den fertigen Reis heben (vorher würde sie anbrennen). Auf 4 Boxen verteilen und innert 1 h kühlen."],
+    tips: POT_TIPS("Reis und Wasser unten, Tofu und Gemüse obendrauf, Programm WHITE (~40 Min). Gleiche Mengen, Sauce erst am Schluss.", "110 g Reis, 125 g Tofu, 150 ml Wasser, 125 g Gemüse, 30 g Erdnussmus, 1 EL Sojasauce. Kleiner Topf, gleiche Zeiten.") },
+  pasta: { kcal: 780, p: 46, kh: 100, f: 20, bs: 5,
+    ing: ["260 g Pasta (roh) · 130 g pro Portion", "240 g Pouletbrust (roh)", "1 Glas Pesto alla Calabrese vegan mit Tofu (Vemondo, Lidl) · 190 g", "Salz · Pfeffer"],
+    tips: [["Ohne Poulet", "−130 kcal, −28 g Protein pro Portion. Im Cut besser mit."], ["Mehr Volumen", "200 g Babyspinat oder Cherrytomaten dazu: ~+40 kcal und deutlich mehr auf dem Teller."], ["Omega-3", "1× pro Woche Lachs statt Poulet, falls du magst. Sonst die Omega-3-Kapseln."]] },
+  quinoa: { kcal: 765, p: 49, kh: 96, f: 20, bs: 14,
+    ing: ["800 g Quinoa (roh) · 1.6 L Wasser · 2 TL Bouillon-Pulver"].concat(MEALS.quinoa.ing.slice(1)),
+    tips: [["Dazu 25 g Nüsse", "Diese Box ist etwas kleiner als die Reisgerichte. Iss 25 g Nüsse dazu und trag 150 kcal als Extra ein."]].concat(MEALS.quinoa.tips.filter(t => t[0] === "Box 5 und 6" || t[0] === "Fisch-Variante")) },
+  gnocchi: { kcal: 825, p: 50, kh: 92, f: 26, bs: 10,
+    ing: ["250 g Gnocchi aus dem Kühlregal (½ Packung)", "120 g Pouletbrust (roh)", "250 g Cherrytomaten", "100 g Babyspinat", "15 g Olivenöl (1½ EL)", "25 g Parmesan, gerieben", "1 Knoblauchzehe · ½ TL Paprika · Salz · Pfeffer"],
+    tips: MEALS.gnocchi.tips.filter(t => t[0] !== "Mehr Energie") },
+  leber: { kcal: 850, p: 45, kh: 104, f: 24, bs: 8,
+    ing: MEALS.leber.ing.map(x => x.replace("500 g Penne oder Fusilli (roh)", "260 g Penne oder Fusilli (roh) · 130 g pro Portion").replace("1.2 L Wasser", "700 ml Wasser")) }
+};
+function kleinTag(k) { return phaseFor(k || todayKey()).nut === "mini"; }
+/* Rezept, wie es am Tag k gilt (ohne k: heute) */
+function mealM(id, k) { const M = MEALS[id] || MEALS.topf; return MEALS_KLEIN[id] && kleinTag(k) ? Object.assign({}, M, MEALS_KLEIN[id]) : M; }
 function mealFor(k, slot) {
   const m = S.meal && S.meal[k] && S.meal[k][slot];
   if (m && MEALS[m]) return m;
@@ -1347,7 +1405,7 @@ function mealFor(k, slot) {
 }
 /* Inhalt einer Hauptmahlzeit; der Standard-Topf folgt Phase und Stufe. Mit Datum k: Tage vor einem Stichtag in MEAL_HIST rechnen mit dem damaligen Rezept. */
 function mealInfo(id, n, k) {
-  let M = MEALS[id] || MEALS.topf;
+  let M = mealM(id, k);
   const h = k && MEAL_HIST.find(x => k < x[0] && x[1][id]);
   if (h) M = Object.assign({}, M, h[1][id]);
   if (id === "topf" || !MEALS[id]) return { id: "topf", name: M.name, short: M.short, kcal: n.T.kcal, p: n.T.p,
@@ -1368,11 +1426,11 @@ function freezeMeals(slot) {
    Tippen auf eine Mahlzeit wählt sie für diesen Tag und hakt den Slot ab; nochmals tippen nimmt es zurück. */
 /* 2. Shake seit 28.12.2026: Wasser (Standard) oder 250 ml Halbfettmilch, pro Tag gewählt (S.meal[Tag].A = "w" | "m"). Ist Milch in der Stufe schon fix, entfällt die Wahl. */
 function shake2Opt(k, n) { return k >= MEAL_V5 && !!n.abend && !n.abend.milk; }
-function shake2(k, n) { return shake2Opt(k, n) && S.meal[k] && S.meal[k].A === "m" ? Object.assign({}, n.abend, { milk: 250, half: 1 }) : n.abend; }
+function shake2(k, n) { return shake2Opt(k, n) && S.meal[k] && S.meal[k].A === "m" ? Object.assign({}, n.abend, n.milkAlt || { milk: 250, half: 1 }) : n.abend; }
 function shakePickHtml(k) {
   const n = nutFor(k); if (!shake2Opt(k, n)) return "";
   const cur = S.meal[k] && S.meal[k].A === "m" ? "m" : "w", tick = !!(S.mods[k] && S.mods[k].A);
-  return `<div class="seg" style="margin:8px 0 0">${[["w", "Mit Wasser", n.abend], ["m", "250 ml Halbfettmilch", Object.assign({}, n.abend, { milk: 250, half: 1 })]].map(o => {
+  return `<div class="seg" style="margin:8px 0 0">${[["w", n.milkAlt ? n.abend.oats + " g Oats, Wasser" : "Mit Wasser", n.abend], ["m", n.milkAlt ? n.milkAlt.oats + " g Oats, 300 ml Halbfettmilch" : "250 ml Halbfettmilch", Object.assign({}, n.abend, n.milkAlt || { milk: 250, half: 1 })]].map(o => {
     const on = cur === o[0];
     return `<button class="${on && tick ? "on" : ""}" data-shk="${o[0]}" aria-pressed="${on && tick}" style="white-space:normal;line-height:1.25;padding:7px 3px${on ? ";color:var(--" + (tick ? "good" : "blue") + ")" : ""}">
         <span style="display:block">${o[1]}</span><span style="display:block;font-size:11.5px;font-weight:500;color:var(--muted)">${fmtK(shakeK(o[2]))} kcal</span></button>`;
@@ -1429,7 +1487,7 @@ function pinMeals(k) { ["T1", "T2"].forEach(sl => { S.meal[k] = S.meal[k] || {};
 const S_RESERVE_GAP = 175;
 function sReserve(k) {
   const p = phaseFor(k);
-  if (p.id !== "bulk" || p.mods.indexOf("S") < 0 || k < MEAL_SWITCH) return false;
+  if (!isAuf(p) || p.mods.indexOf("S") < 0 || k < MEAL_SWITCH) return false;
   /* Ab 15.11.: Die Hauptmahlzeiten schwanken je nach Wahl um ±300 kcal (Quinoa-Box ~825, Reis-Topf ~1145). Ob S fix ist,
      hängt deshalb nur an der Stufe — fix in Stufe 1 und 4, Reserve in 2 und 3. Fehlt Energie, ist der Abend-Shake der Hebel. */
   if (k >= MEAL_V5) return true;   // seit 28.12.: Dimitri isst keine Snacks, S ist immer Reserve
@@ -1446,9 +1504,9 @@ function potList(n) {
 
 const TIMING = [
   ["Frühstück", "Quark + Frühstücks-Shake zusammen. Di–Fr nach dem Training (~08:30), an freien Tagen wann du willst. Das Kreatin ist im Shake."],
-  ["Hauptmahlzeiten", "Mittags ~12:00 und abends ~19:30. Um ~18:45 den Reiskocher einfüllen und starten, dann duschen. Das Abendessen ist der Treibstoff fürs Morgentraining: nicht auslassen und nicht auf 21:00 schieben."],
-  ["2. Shake", "Ab Stufe 2, nachmittags um ~16:00 mit Wasser. Klappt es bei der Arbeit nicht: abends zum oder direkt nach dem Essen, wahlweise mit 250 ml Halbfettmilch. So ist er bis zum Abendessen verdaut und fällt nicht mehr weg, wenn es spät wird. Ohne Whey, Kreatin nur morgens."],
-  ["Ruhetag", "Im Aufbau isst du jeden Tag gleich, die Oats auch am Ruhetag. Nur im Cut fällt am Ruhetag der Oats-Teil weg."],
+  ["Hauptmahlzeiten", "Mittags ~12:00 und abends ~19:30. Bis der Reiskocher Ende Januar kommt, kochst du die Reisgerichte im Topf (~45 Min). Das Abendessen ist der Treibstoff fürs Morgentraining: nicht auslassen und nicht auf 21:00 schieben."],
+  ["2. Shake", "Nachmittags um ~16:00 mit Wasser. Klappt es bei der Arbeit nicht: abends zum oder direkt nach dem Essen, wahlweise mit Halbfettmilch (im Cut dann nur 80 g Oats). So ist er bis zum Abendessen verdaut und fällt nicht mehr weg, wenn es spät wird. Ohne Whey, Kreatin nur morgens."],
+  ["Ruhetag", "Du isst jeden Tag gleich, die Oats auch am Ruhetag, auch im Mini-Cut."],
   ["Velo & Schwimmen", "Auf «Heute» eintragen. Beim Velo erscheint Modul V automatisch. Schwimmen am Montag um 16:00: kein Extra, der 2. Shake kommt danach."]
 ];
 
@@ -1563,10 +1621,10 @@ const DRESSINGS = [
 
 const FOOD_RULES = [
   ["Protein ist gedeckt — Kalorien über Carbs", "Muskelaufbau braucht ~1.6–2.2 g Protein pro kg, bei dir also 150–210 g. Deine Mahlzeiten liefern ~200–220 g, mit Puffer. Mehr Protein baut nicht mehr Muskel, es sättigt nur und braucht mehr Fleisch. Fehlende Kalorien darum über Oats, Reis, Vollmilch, Nüsse oder Öl holen, nie über mehr Quark, Poulet oder Hack."],
-  ["Trinken statt Reis", "Seit 28.12. 150 g Reis roh pro Portion statt 200 g. Mehr Kalorien kommen über den 2. Shake um ~16:00: ohne (Stufe 1) → 80 g Oats (Stufe 2) → 120 g (Stufe 3) → 150 g mit Halbfettmilch (Stufe 4). Flüssig sättigt am wenigsten."],
+  ["Trinken statt Reis", "Normal 150 g Reis roh pro Portion, im Cut 110 g. Mehr Kalorien kommen über den 2. Shake um ~16:00: ohne (Stufe 1) → 80 g Oats (Stufe 2) → 120 g (Stufe 3) → 150 g mit Halbfettmilch (Stufe 4). Flüssig sättigt am wenigsten."],
   ["Fett, Insulin und Uhrzeit", "Fett setzt an, wer über Wochen mehr isst, als er verbraucht. Ein Shake am Abend macht nicht dicker als derselbe am Nachmittag. Um 16:00 trinkst du ihn, weil er dort zuverlässig Platz hat und der Bauch zum Schlafen leer ist."],
-  ["Die Waage entscheidet", "Watch-Kalorien sind eine Richtung, keine exakte Zahl. Gesteuert wird über den 7-Tage-Ø: Ziel +0.2–0.3 kg/Wo · 2 Wochen unter +0.15 → eine Stufe hoch · über +0.4 oder Taille über 97 cm → eine Stufe zurück."],
-  ["Testphase 28.12.–17.01.", "Drei Wochen jeden Tag dasselbe: Quark, zwei Shakes und zwei Gerichte à ~1000 kcal (Curry, Ingwer, Kimchi, Erdnuss, Pasta) = ~3400 kcal (mit Halbfettmilch im 2. Shake ~3500, die App zählt das mit). Täglich wiegen, Süsses und Auswärtsessen als Extra eintragen, Watch durchgehend tragen. Stufe nicht wechseln. Danach steht dein echter Erhalt auf der Energie-Karte, auf etwa ±200 kcal genau."],
+  ["Die Waage entscheidet", "Watch-Kalorien sind eine Richtung, keine exakte Zahl. Gesteuert wird über den 7-Tage-Ø und die Taille. Im Mini-Cut: −0.4 bis −0.6 kg/Wo. Bleibt die Kraft gleich und die Taille sinkt, verlierst du Fett und keine Muskeln."],
+  ["Mini-Cut 01.–31.01.", "Jeden Tag ~3000 kcal: Quark, zwei Shakes à 120 g Oats und zwei kleine Teller. Nur die Beilage wird kleiner: 110 statt 150 g Reis, 130 statt 200 g Pasta, 800 statt 900 g Quinoa pro 6 Boxen. Fleisch, Tofu und Gemüse bleiben, darum bleibt das Protein bei ~205 g. Täglich wiegen, Süsses und Auswärtsessen als Extra eintragen. Ab 01.02. sind die Teller wieder normal gross."],
   ["Restaurant-Regeln (max. 2×/Woche)", "Gericht mit klarem Protein-Anker + Reis/Kartoffeln · Sauce separat · kein Frittiertes · Wasser/Zero · ersetzt eine Topf-Portion, fertig. Einplanen statt bereuen."],
   ["Office-Notfall ohne Box (Migros/Coop)", "Skyr-Becher + Poulet-Sandwich · Sushi-Box + Edamame + Skyr · Hüttenkäse + Früchte + Proteinriegel. Regel: 1 Protein-Anker + 1 Carb-Quelle, kein Frittiertes."],
   ["Getränke", "3–3.5 L Wasser/Tag (2-Meter-Körper!) · Tee frei · Süssgetränke nur zero · kein Kaffee — dein Schlaf-Vorteil."],
@@ -1653,6 +1711,8 @@ function nextCheckpoint(k) {
 }
 function isTrainDay(k) { return sessKeyFor(k) !== undefined; }
 const STUFE_MAX = 4;
+/* Phasen mit Stufen und normal grossen Tellern */
+function isAuf(p) { return p.id === "bulk" || p.id === "hold" || p.id === "lean"; }
 function curStufe() { const s = +S.stufe; return s >= 2 && s <= STUFE_MAX ? s : 1; }
 /* Ziel im Aufbau-Zeitraum, umschaltbar im Ernährungs-Tab:
    «aufbau» = Masterplan-Tempo (Standard, Entscheid 09.10.2026) · «recomp» = Gewicht halten bis leicht steigend. */
@@ -1676,7 +1736,7 @@ function fmtRate(r) {
 function nutFor(k) {
   const p = phaseFor(k);
   const base = NUT[p.nut || "bulk"];
-  if (p.id !== "bulk") return Object.assign({ milk: 0, abend: null }, base);
+  if (!isAuf(p)) return Object.assign({ milk: 0, abend: null }, base);
   const st = STUFEN[curStufe()];
   const abend = k < MEAL_SWITCH ? STUFEN_ABEND_OLD[curStufe()] : k < NUT_V3 ? STUFEN_ABEND_V2[curStufe()] : k < MEAL_V5 ? STUFEN_ABEND_V3[curStufe()] : st.abend;
   const oats = k >= NUT_V3 ? 120 : base.oats;   // Doppel-Shake: Frühstücks-Shake seit 09.11. mit 120 g Oats
@@ -1684,7 +1744,7 @@ function nutFor(k) {
 }
 function phaseKcal(k) {
   const p = phaseFor(k);
-  if (p.id === "bulk") return STUFEN[curStufe()].kcal + " kcal pro Tag · Stufe " + curStufe();
+  if (isAuf(p)) return STUFEN[curStufe()].kcal + " kcal pro Tag · Stufe " + curStufe();
   return p.kcal;
 }
 /* Milch: ohne milkK Milchdrink (0.47 kcal/ml), mit milkK Vollmilch 3.5 % (0.65 kcal/ml) · Erdnussbutter 6 kcal / 0.25 g P pro g */
@@ -1707,7 +1767,7 @@ function modsForDay(k) {
   const list = p.mods.filter(m => !(m === "S" && sReserve(k)));
   if (S.velo && S.velo[k]) list.push("V");
   if (S.swim && S.swim[k] && n.eat === "full" && k < MEAL_V5) list.push("W");   // seit 28.12. ist das Montagsschwimmen Teil der Woche und wird nicht extra gegessen
-  if (p.id === "bulk" && nutFor(k).abend) list.push("A");
+  if (nutFor(k).abend) list.push("A");
   return list;
 }
 /* Modul-Inhalt für einen Tag: phasen-, stufen- und ruhetagsabhängig */
@@ -1716,7 +1776,7 @@ function modInfo(m, k) {
   const r = { id: m, name: M.name, time: M.time, desc: "", kcal: 0, p: 0 };
   if (m === "Q") { r.desc = "500 g Magerquark (Lidl)"; r.kcal = QUARK.kcal; r.p = QUARK.p; }
   if (m === "PW") {
-    if (train || n.eat === "full") { r.desc = n.oats + " g gemahlene Oats + " + n.whey + " g nu3 Whey mit Kreatin, in Wasser"; r.kcal = shakeK(n); r.p = shakeP(n); }
+    if (train || n.eat === "full" || n.daily) { r.desc = n.oats + " g gemahlene Oats + " + n.whey + " g nu3 Whey mit Kreatin, in Wasser"; r.kcal = shakeK(n); r.p = shakeP(n); }
     else {
       const nn = Object.assign({}, n, { oats: 0 });
       r.name = "Whey-Shake (Ruhetag)"; r.time = "beliebig";
@@ -2288,13 +2348,13 @@ const GLOSSAR = {
   bulk: { t: "Aufbau (Lean Bulk) & Überschuss", s: "Aufbau", cat: "food", alias: ["Lean Bulk", "Kalorienüberschuss", "Überschusses", "Überschuss", "Aufbauphase", "Aufbau-Phase"],
     short: "Eine Phase mit leichtem Kalorienüberschuss, damit Muskeln wachsen, mit möglichst wenig Fett.",
     body: ["Muskelaufbau braucht Baumaterial und Energie. Ein kleiner Überschuss reicht: Zu viel wird Fett, zu wenig bremst das Wachstum.", "Faustregel: +0.25–0.5 % des Körpergewichts pro Woche. Mit mehr Trainingserfahrung oder wachsender Taille eher am unteren Rand oder darunter.", "Gesteuert wird über den 7-Tage-Ø der Waage, nicht über einzelne Tage."],
-    plan: "Aufbau 28.09.26–30.05.27: seit 27.12. +0.2–0.3 kg pro Woche Richtung Winter-Peak ~102 kg. Lange Velotouren zurückessen.",
+    plan: "Aufbau 28.09.–31.12.26 · Lean-Aufbau 01.03.–25.04.27 mit höchstens +0.2 kg pro Woche, nur solange die Taille stabil bleibt.",
     videos: [["How Fast Should You be Gaining Weight While Bulking?", "https://www.youtube.com/watch?v=SEuKg858eNI", "Englisch"]],
     read: ["How to Bulk: The Complete Guide to Muscle Gain", "https://www.strengthlog.com/how-to-bulk/", "StrengthLog · Englisch"], see: ["avg7", "stufe", "glyco", "energy"] },
-  cut: { t: "Cut, Mini-Cut & Polish-Cut", s: "Cut", cat: "food", alias: ["Mini-Cut", "Polish-Cut", "Sommer-Cut", "Kaloriendefizit", "Defizit", "Cut"],
+  cut: { t: "Cut, Mini-Cut & Sommer-Cut", s: "Cut", cat: "food", alias: ["Mini-Cut", "Polish-Cut", "Sommer-Cut", "Kaloriendefizit", "Defizit", "Cut"],
     short: "Eine Phase mit Kaloriendefizit, um Fett zu verlieren und die Muskeln zu halten.",
-    body: ["Mini-Cut: kurz (2–6 Wochen) und zügig, um vor einem Aufbau Fett abzubauen.", "Polish-Cut: der letzte Schliff vor dem Sommer.", "Tempo −0.5–0.6 kg pro Woche: schnell genug fürs Ziel, langsam genug, um Kraft und Muskel zu halten. Das Training bleibt schwer, das Protein hoch (~240 g)."],
-    plan: "Mini-Cut 17.08.–20.09.26 (vorzeitig beendet) · Polish-Cut 31.05.–27.06.27, 4 Wochen, Ziel ~100 kg bei ~17 %.",
+    body: ["Mini-Cut: kurz (2–6 Wochen) und zügig, um vor einem Aufbau Fett abzubauen.", "Sommer-Cut: der längere Cut vor dem Sommer.", "Tempo −0.5–0.6 kg pro Woche: schnell genug fürs Ziel, langsam genug, um Kraft und Muskel zu halten. Das Training bleibt schwer, das Protein hoch (~2 g pro kg)."],
+    plan: "Mini-Cut 01.–31.01.27: ~3000 kcal, etwa −2 kg · Sommer-Cut 26.04.–27.06.27, 9 Wochen, Ziel ~90–94 kg bei ~15–16 %.",
     videos: [["The Smartest Way To Quickly Lose Fat (Mini-Cuts Explained)", "https://www.youtube.com/watch?v=pR3RqBlHJHQ", "Englisch"]], see: ["bulk", "avg7"] },
   recomp: { t: "Recomp (Body Recomposition)", s: "Recomp", cat: "food", alias: ["Body Recomposition", "Recomp"],
     short: "Bei etwa gleichem Gewicht Fett ab- und Muskeln aufbauen.",
@@ -2304,14 +2364,14 @@ const GLOSSAR = {
   avg7: { t: "7-Tage-Ø", cat: "food", fig: "avg7", alias: ["7-Tage-Durchschnitten", "7-Tage-Durchschnitt", "7-Tage-Ø", "Ø-Gewicht"],
     short: "Der Durchschnitt deiner Morgengewichte der letzten 7 Tage.",
     body: ["Das Tagesgewicht schwankt um 1–2 kg durch Wasser, Salz, Kohlenhydrate, Darminhalt und Sauna. Der 7-Tage-Ø glättet dieses Rauschen.", "Entscheide (Stufe hoch oder zurück) nur auf dem Ø von Woche zu Woche, nie auf einem einzelnen Tag.", "Täglich morgens nach der Toilette und vor dem Essen wiegen."],
-    plan: "Ziel im Aufbau: +0.2–0.3 kg pro Woche. Die Kurve im Fortschritt-Tab zeigt Tageswerte und Ø.", see: ["stufe", "bulk"] },
+    plan: "Ziel im Mini-Cut: −0.4 bis −0.6 kg pro Woche. Die Kurve im Fortschritt-Tab zeigt Tageswerte und Ø.", see: ["stufe", "bulk"] },
   glyco: { t: "Glykogen", cat: "food", alias: ["Glykogens", "Glykogen"],
     short: "Die Kohlenhydrat-Speicher in Muskeln und Leber. Sie binden Wasser.",
     body: ["Pro Gramm Glykogen speichert der Körper etwa 3 g Wasser. Mehr Kohlenhydrate füllen die Speicher und bringen innert Tagen 1–2 kg mehr auf die Waage, ohne Fett.", "Darum steigt das Gewicht nach einem Cut zuerst schnell. Volle Speicher machen die Muskeln praller und das Training stärker."],
     plan: "Erste 3 Wochen im Aufbau: +1–1.5 kg Glykogen und Wasser. Die Stufenregel greift erst danach.", see: ["avg7", "creatine"] },
   stufe: { t: "Stufen & Stufenregel", s: "Stufen", cat: "food", alias: ["Stufenregel", "Stufenwechsel", "Aufbau-Stufen", "Aufbau-Stufe", "Stufe 1", "Stufe 2", "Stufe 3", "Stufe 4"],
     short: "Vier Kalorien-Stufen im Aufbau. Du gehst nach Regel hoch oder zurück, nie nach Gefühl.",
-    body: () => STUFEN_TABLE.filter(r => /^bulk/.test(r[0])).map(r => "Stufe " + r[0].slice(4) + ": " + (r[0] === "bulk1" ? "Basis, " + r[2] : r[2].replace(/^\+ 2\. Shake: /, "2. Shake mit ")) + " · " + r[3] + " kcal").concat(["Regel: 2 Wochen unter +0.15 kg pro Woche → eine Stufe hoch · über +0.4 kg pro Woche oder Taille über 97 cm → eine Stufe zurück. Immer auf dem 7-Tage-Ø."]),
+    body: () => STUFEN_TABLE.filter(r => /^bulk/.test(r[0])).map(r => "Stufe " + r[0].slice(4) + ": " + (r[0] === "bulk1" ? "Basis, " + r[2] : r[2].replace(/^\+ 2\. Shake: /, "2. Shake mit ")) + " · " + r[3] + " kcal").concat(["Die Stufen gelten nicht im Cut, sondern wieder ab 01.02. Regel dann: Fällt das Gewicht → eine Stufe hoch · über +0.3 kg pro Woche oder die Taille steigt → eine Stufe zurück. Immer auf dem 7-Tage-Ø."]),
     plan: () => "Aktuell Stufe " + curStufe() + ". Wechseln im Ernährungs-Tab.", see: ["avg7", "bulk"] },
   modules: { t: "Module (Q · PW · T · S · A · V · W)", s: "Module", cat: "food", alias: ["Velo-Modul", "Schwimm-Modul", "Module", "Modulen", "Modul"],
     short: "Die Bausteine deines Essens. Jeder Tag besteht aus festen Modulen, die du auf «Heute» abhakst.",
@@ -2338,7 +2398,7 @@ const GLOSSAR = {
   energy: { t: "Erhalt, Ruhe- & Aktivkalorien", s: "Erhalt", cat: "data", alias: ["Ruhekalorien", "Aktivkalorien", "Ruheenergie", "Aktivenergie", "Grundumsatz", "Erhalt"],
     short: "Erhalt heisst: so viele Kalorien essen, wie du verbrauchst. Darüber baust du auf, darunter nimmst du ab.",
     body: ["Ruheenergie (Grundumsatz): was der Körper in Ruhe verbraucht, bei dir rund 2000 kcal.", "Aktivenergie: Bewegung, Training, Schritte. Die Apple Watch misst sie, mit Fehlern von 10–30 %.", "Dazu kommt die Verdauung selbst, etwa 10 % der gegessenen Kalorien.", "Die Waage ist der Schiedsrichter: Die Watch zeigt die Richtung, der 7-Tage-Ø die Wahrheit."],
-    plan: "Dein Erhalt ist noch offen: Die Testphase bis 17.01. bestimmt ihn aus Essen und Waage. Die Karte «Energie diese Woche» auf «Heute» rechnet beides gegen dein Essen.", see: ["bulk", "avg7"] },
+    plan: "Dein Erhalt ist noch offen: Die App schätzt ihn aus Essen und Waage, sobald 12 Wägungen und 12 eingetragene Tage da sind. Die Karte «Energie diese Woche» auf «Heute» rechnet beides gegen dein Essen.", see: ["bulk", "avg7"] },
   ffmi: { t: "FFMI", cat: "data", alias: ["FFMI"],
     short: "Fat-Free Mass Index: deine Magermasse im Verhältnis zur Grösse, wie ein BMI ohne Fett.",
     body: ["Rechnung: Magermasse in kg geteilt durch die Grösse in Metern im Quadrat. Bei 2 m entspricht FFMI 19 rund 76 kg Magermasse, FFMI 22 rund 88 kg.", "Untrainierte Männer liegen meist bei 17–19, gut trainierte bei 21–23. Natürlich trainiert liegt die grobe Obergrenze um 25."],
@@ -2950,8 +3010,8 @@ function bannersFor(k) {
     h += `<div class="banner blue"><span class="ic">🥤</span><div><b>Rezepte v3 ab Mo 09.11.</b> Beide Shakes gross: Frühstück 30 g Whey + 120 g Oats, Abend-Shake nach Stufe (2 = 100 g · 3 = 120 g · 4 = 150 g Oats + Vollmilch). Dafür Teller normal: Pasta 250 g, Reis-Topf in 5 Boxen, Quinoa unverändert. Ziel-Kalorien bleiben gleich.</div></div>`;
   if (!APP.session && k >= "2026-12-14" && k <= "2026-12-27")
     h += `<div class="banner blue"><span class="ic">🍝</span><div><b>Neu: Leber-Pasta als Abendessen.</b> Eine 300-g-Packung Pouletleber ergibt 2 Portionen, eine am Kochabend und eine am nächsten Abend. Am Vorabend im Kühlschrank auftauen, immer ganz durchgaren und wegen Vitamin A höchstens eine Packung pro Woche. Rezept: Ernährung → Hauptmahlzeiten.</div></div>`;
-  if (!APP.session && k >= "2026-12-27" && k <= "2027-01-17")
-    h += `<div class="banner blue"><span class="ic">🍛</span><div><b>Testphase 28.12.–17.01.</b> Jeden Tag ~3400 kcal: Quark, Morgen-Shake, 2. Shake um ~16:00 (120 g Oats mit Wasser, abends auch mit Halbfettmilch) und zwei Gerichte à ~1000 kcal. Täglich wiegen, abends ein Tipp auf «Heute alles nach Plan gegessen». Training: Di und Do nur noch 45 Min, dafür Samstag ~60 Min. Montag 16:00 Schwimmen, Sonntag aktive Erholung.</div></div>`;
+  if (!APP.session && k >= "2027-01-01" && k <= "2027-01-17")
+    h += `<div class="banner blue"><span class="ic">🍛</span><div><b>Mini-Cut bis 31.01.</b> ~3000 kcal pro Tag: Beide Shakes bleiben, Mittag und Abend werden kleiner (110 g Reis oder 130 g Pasta). Alle Rezepte sind umgerechnet und stehen vorerst für den normalen Topf. Im Training die Gewichte halten, jeden Morgen wiegen.</div></div>`;
   if (!APP.session && k >= "2027-02-05" && k <= "2027-02-20")
     h += `<div class="banner aqua"><span class="ic">🏄</span><div><b>Mexiko: halten statt aufbauen.</b> 2–3× pro Woche ~35 Min Beach Gym genügen. Drücken, Rudern, Curls, Trizeps, dazu einmal Beine. Keine schweren Überkopf-Sätze, Paddeln reicht den Schultern. 2 Shakes pro Tag, Gewicht halten.</div></div>`;
   const p = phaseFor(k);
@@ -4288,11 +4348,12 @@ function svRows(k) {
 const EN = { rest: 2040, tef: 0.1, kg: 7700, band: 150, cap: 600, maxCorr: 900 };
 /* Testphase (Dimitris Wunsch vom 27.12.2026): drei Wochen konstant essen, dann den Erhalt aus Waage und Essen bestimmen.
    Solange der Abgleich zu wenig Daten hat, gibt die Watch allein keine Empfehlung «mehr» oder «weniger». */
-const TEST = { from: "2026-12-28", to: "2027-01-17", skip: 3 };
+/* Am 01.01.2027 vorzeitig beendet: Dimitri startet den Mini-Cut. Der Erhalt wird weiter aus Essen und Waage geschätzt (maintEst). */
+const TEST = { from: "2026-12-28", to: "2026-12-31", skip: 3 };
 function inTest(k) { return k >= TEST.from && k <= TEST.to; }
 /* Erhalt aus Essen und Gewichtstrend, ohne Watch: Ø gegessen − Steigung × 7700. Bis 21 abgeschlossene Tage, die ersten 3 Testtage zählen wegen Wasser nicht. */
 function maintEst() {
-  const tk = todayKey(), first = addDays(TEST.from, TEST.skip), W = [], E = [];
+  const tk = todayKey(), first = addDays(phaseFor(tk).from, 7), W = [], E = [];   // erste Woche jeder Phase zählt wegen Wasser nicht
   for (let i = 1; i <= 21; i++) {
     const d = addDays(tk, -i); if (d < first) break;
     if (S.w[d] != null) W.push([-i, S.w[d]]);
@@ -4406,11 +4467,11 @@ function weekEnergy(k) {
       if (o.state !== "more" || ex > o.extra) { o.state = "more"; o.extra = ex; o.capped = false; o.byScale = true; }
     } else if (o.w > hi + 0.15 && o.state === "more" && !cal.lock) { o.state = "hold"; o.byScale = true; }
   }
-  if (p.id === "bulk" && tk >= TEST.from) {
+  if (isAuf(p) && tk >= TEST.from) {
     if (inTest(tk)) { o.state = "test"; o.extra = 0; o.capped = false; o.byScale = false; return o; }
     if (cal.need && !o.byScale) { o.state = "wait"; o.extra = 0; o.capped = false; return o; }
   }
-  if (o.state === "more" && p.id === "bulk" && curStufe() < STUFE_MAX) {
+  if (o.state === "more" && isAuf(p) && curStufe() < STUFE_MAX) {
     const lw = weekEnergy(addDays(mon, -7));
     o.stufeUp = lw.n >= 4 && lw.avgBal <= lw.tgt - EN.band;
   }
@@ -4461,7 +4522,7 @@ function energyCard(k) {
       + (we.stufeUp ? " Schon letzte Woche unter dem Ziel: besser eine Stufe hoch (Ernährung → Stufe " + (curStufe() + 1) + ")." : "");
   } else if (we.state === "test") {
     const dn = diffDays(TEST.from, tk) + 1;
-    title = "Testphase: Tag " + dn + " von 21";
+    title = "Testphase: Tag " + dn;
     sub = "Jeden Tag gleich viel essen, rund " + STUFEN[curStufe()].kcal.replace("~", "") + " kcal. Nichts anpassen, täglich wiegen, Süsses als Extra eintragen.";
   } else if (we.state === "wait") {
     title = "Noch zu wenig Daten";
@@ -4491,7 +4552,7 @@ function energyCard(k) {
   }
   if (we.w != null && r) rows += kv("Waage", sgn1(we.w) + " kg/Wo · Ziel " + fmtRate(r));
   if (td && we.state === "more") rows += kv("Heute", "Plan " + fmtK(td.plan) + " + " + fmtK(we.extra) + " = " + fmtK(td.plan + we.extra) + " kcal");
-  if (p.id === "bulk" && tk >= TEST.from) {
+  if (tk >= TEST.from) {
     const mt = maintEst();
     rows += mt.kcal ? kv("Dein Erhalt", "~" + fmtK(mt.kcal) + " kcal (±200) · Waage " + (mt.rate > 0 ? "+" : "") + fmt2(mt.rate) + " kg/Wo bei Ø " + fmtK(r10(mt.eat)) + " kcal")
       : kv("Dein Erhalt", "ab 12 Wägungen (" + mt.w + ") und 12 eingetragenen Tagen (" + mt.e + ")");
@@ -4499,7 +4560,7 @@ function energyCard(k) {
   const missTxt = hasWatch && we.miss.length ? `<div class="note">Nicht gezählt: ${we.miss.map(d => WDS[fromKey(d.k).getDay()]).join(", ")} (Essen nicht abgehakt oder keine Watch-Kalorien). Nachtragen unter «Details».</div>` : "";
   const foot = hasWatch ? `<div class="note">Verbrauch = Watch (Ruhe + Aktiv) + ~10 % Verdauung${we.corr ? " + Waagen-Korrektur " + sgnK(we.corr) : ""}. Schätzung, im Zweifel gilt die Waage.</div>` : "";
   return `<div class="card" id="energycard" style="padding:16px">
-      <div style="${LBL}">Energie diese Woche${p.id === "bulk" ? " · " + GOALS[goalMode()].label : ""}</div>
+      <div style="${LBL}">Energie diese Woche${" · " + esc(phaseLabel(p))}</div>
       <div style="font-size:21px;font-weight:750;letter-spacing:-0.3px;margin-top:4px">${esc(title)}</div>
       <div style="font-size:14px;color:var(--ink2);margin-top:2px">${esc(sub)}</div>
       ${hasWatch && we.state !== "test" ? enBars(we) : ""}
@@ -4540,7 +4601,7 @@ function energySheet() {
     return `<h2 class="sec" style="margin-top:14px">${WD[fromKey(d.k).getDay()]}, ${fmtDate(d.k)}${isT ? " · heute" : ""}</h2><div class="card" style="padding:4px 16px">${h}${fill}</div>`;
   }).join("");
   let calTxt;
-  if (c.lock) calTxt = "Abgleich ab " + fmtDate(c.lock) + ". Nach dem Wechsel aus dem Cut verfälschen Wasser und Glykogen das Gewicht.";
+  if (c.lock) calTxt = "Abgleich ab " + fmtDate(c.lock) + ". Nach einem Wechsel zwischen Cut und normalem Essen verfälschen Wasser und Glykogen das Gewicht.";
   else if (c.need) calTxt = "Der Abgleich braucht 14 Tage mit mindestens 4 Wägungen pro Woche (jetzt " + c.need.w + ") und 8 gezählten Tagen (jetzt " + c.need.e + ")." + " Bis dahin gibt es keine Empfehlung aus den Watch-Kalorien.";
   else if (!c.corr) calTxt = "Rechnung und Waage stimmen überein (" + sgn1(c.dW) + " kg/Wo in den letzten 14 Tagen).";
   else calTxt = "Die Waage zeigt " + sgn1(c.dW) + " kg/Wo, gerechnet waren Ø " + sgnK(r10(c.calc)) + " kcal pro Tag. Darum zählt der Verbrauch " + sgnK(c.corr) + " kcal pro Tag.";
@@ -4591,7 +4652,7 @@ function enExport(k) {
     const m = f => fmtK(r10(avg(we.done.map(f))));
     L.push("Energie (Watch): gegessen Ø " + fmtK(r10(we.eatS / we.n)) + " · verbraucht Ø " + fmtK(r10(we.burnS / we.n)) + " kcal (Ruhe " + m(d => d.rest) + " + Aktiv " + m(d => d.act) + " + Verdauung " + m(d => d.tef) + (we.corr ? " + Waagen-Korrektur " + sgnK(we.corr) : "") + ") · Bilanz Ø " + sgnK(r10(we.avgBal)) + " kcal/Tag · Ziel " + sgnK(we.tgt) + (r ? " (" + fmtRate(r) + " kg/Wo)" : "") + " · " + we.n + "/7 Tage gezählt");
   }
-  const st = { test: "Testphase bis 17.01., konstant essen", wait: "noch zu wenig Daten für eine Empfehlung", more: "mehr essen, +" + fmtK(we.extra) + " kcal/Tag " + (we.open.length === 1 ? "für den letzten Tag der Woche" : "für die restlichen " + we.open.length + " Tage") + (we.byScale ? " (Waage fällt, " + sgn1(we.w || 0) + " kg/Wo)" : "") + (we.stufeUp ? " · zweite Woche unter Ziel → Stufe hoch" : ""),
+  const st = { test: "Testphase, konstant essen", wait: "noch zu wenig Daten für eine Empfehlung", more: "mehr essen, +" + fmtK(we.extra) + " kcal/Tag " + (we.open.length === 1 ? "für den letzten Tag der Woche" : "für die restlichen " + we.open.length + " Tage") + (we.byScale ? " (Waage fällt, " + sgn1(we.w || 0) + " kg/Wo)" : "") + (we.stufeUp ? " · zweite Woche unter Ziel → Stufe hoch" : ""),
     ok: "im Ziel, Plan weiteressen", over: "über Ziel, kein Extra", hold: "kein Extra, Waage steigt bereits", past: "Woche abgeschlossen", nodata: "noch zu wenig Watch-Daten" }[we.state];
   L.push("Empfehlung App: " + st);
   L.push("Abgleich Waage: " + (c.lock ? "gesperrt bis " + fmtDate(c.lock) + " (Phasenwechsel)" : c.need ? "zu wenig Daten (" + c.need.w + " Wägungen/Wo, " + c.need.e + " gezählte Tage)" : c.corr ? "Verbrauch " + sgnK(c.corr) + " kcal/Tag korrigiert (Waage " + sgn1(c.dW) + " kg/Wo)" : "Rechnung und Waage stimmen überein"));
@@ -4668,10 +4729,10 @@ function vHome() {
   // Ein Tipp pro Tag genügt: heute, und gestern falls dort nichts eingetragen ist (ab 28.12.)
   const yk = addDays(k, -1), yOpen = yk >= "2026-12-28" && !Object.values(S.mods[yk] || {}).some(Boolean) && !(+S.extra[yk] > 0);
   // Hero: gegessen vs. Tagesziel
-  const planK = p.id === "bulk" ? STUFEN[curStufe()].kcal + " kcal pro Tag" : p.kcal;
+  const planK = isAuf(p) ? STUFEN[curStufe()].kcal + " kcal pro Tag" : p.kcal;
   const eatBack = nut.eat === "full" ? "Lange Velotouren zurückessen, Schwimmen nicht." : "Cut: beim Velo nur die Untergrenze zurückessen.";
   const hero = `<div class="card hero">
-      <div class="row" style="gap:8px;margin-bottom:12px"><span class="chip blue">${esc(phaseLabel(p))}</span><span class="chip ghost">Woche ${wk}/${totalWk}${p.id === "bulk" ? " · Stufe " + curStufe() : ""}</span></div>
+      <div class="row" style="gap:8px;margin-bottom:12px"><span class="chip blue">${esc(phaseLabel(p))}</span><span class="chip ghost">Woche ${wk}/${totalWk}${isAuf(p) ? " · Stufe " + curStufe() : ""}</span></div>
       <div class="lbl">Heute gegessen</div>
       <div class="val" style="font-variant-numeric:tabular-nums">${fmtK(eatK)}<small> / ${fmtK(dayK)} kcal</small></div>
       ${pbar(dayK ? 100 * eatK / dayK : 0, 10)}
@@ -5124,7 +5185,7 @@ function vFood() {
   const root = document.getElementById("scr-food");
   const f = APP.menuFilter;
   const menus = MENUS.filter(m => (f.typ === "alle" || m.typ === f.typ) && (f.cat === "alle" || m.cat === f.cat));
-  const isBulk = p.id === "bulk";
+  const isBulk = isAuf(p);
   const st = curStufe();
 
   const menuRows = menus.map(m => `<div class="menurow" data-menu="${m.n}">
@@ -5141,9 +5202,9 @@ function vFood() {
     { id: "Q", title: "Q · Quark", meta: "≈" + QUARK.kcal + " kcal · " + QUARK.p + " g P", on: true,
       body: "500 g Magerquark (Lidl), jeden Tag zum Frühstück. Praktisch fettfrei, ~60 g Protein." },
     { id: "PW", title: "PW · Frühstücks-Shake", meta: "≈" + shakeK(n) + " kcal · " + shakeP(n) + " g P", on: true,
-      body: n.oats + " g gemahlene Oats + " + n.whey + " g nu3 Whey mit Kreatin, in Wasser. Zusammen mit dem Quark zum Frühstück, Di–Fr nach dem Training." + (n.eat === "full" ? "<br>Im Aufbau jeden Tag gleich, auch am Ruhetag." : "<br>Cut-Ruhetag: nur Whey, ohne Oats (≈" + shakeK(nRest) + " kcal).") },
-    { id: "A", title: "A · 2. Shake", meta: isBulk && n.abend ? "≈" + shakeK(n.abend) + " kcal · " + shakeP(n.abend) + " g P" : "ab Stufe 2", on: isBulk && !!n.abend, phase: "Aufbau ab Stufe 2",
-      body: "Dein Aufbau-Hebel statt mehr Reis: " + shakeTxt(isBulk && n.abend ? n.abend : ab) + ". Bei der Arbeit um ~16:00 mit Wasser, zu Hause wahlweise mit 250 ml Halbfettmilch (≈+120 kcal). Einer pro Tag, nicht beide. 5 Min quellen lassen und nochmals schütteln.<br>Ohne Whey: Protein ist mit den Hauptmahlzeiten gedeckt. Kreatin nur morgens.<br>Stufe 2: 80 g Oats (≈" + shakeK(STUFEN[2].abend) + " kcal) · Stufe 3: 120 g (≈" + shakeK(STUFEN[3].abend) + " kcal) · Stufe 4: 150 g + 250 ml Halbfettmilch (≈" + shakeK(STUFEN[4].abend) + " kcal).<br><span class=\"note\">Flüssig sättigt am wenigsten. Um 16:00 stört er weder das Abendessen noch den Schlaf.</span>" },
+      body: n.oats + " g gemahlene Oats + " + n.whey + " g nu3 Whey mit Kreatin, in Wasser. Zusammen mit dem Quark zum Frühstück, Di–Fr nach dem Training." + (n.eat === "full" || n.daily ? "<br>Jeden Tag gleich, auch am Ruhetag." : "<br>Cut-Ruhetag: nur Whey, ohne Oats (≈" + shakeK(nRest) + " kcal).") },
+    { id: "A", title: "A · 2. Shake", meta: n.abend ? "≈" + shakeK(n.abend) + " kcal · " + shakeP(n.abend) + " g P" : "ab Stufe 2", on: !!n.abend, phase: n.milkAlt ? "" : "ab Stufe 2",
+      body: n.milkAlt ? "120 g Oats mit Wasser um ~16:00 oder abends 80 g Oats mit 300 ml Halbfettmilch, beides rund 440 kcal. Einer pro Tag, nicht beide. 5 Min quellen lassen und nochmals schütteln.<br>Der Shake bleibt auch im Cut gleich gross. Kleiner werden nur Mittag und Abend." : "Dein Aufbau-Hebel statt mehr Reis: " + shakeTxt(isBulk && n.abend ? n.abend : ab) + ". Bei der Arbeit um ~16:00 mit Wasser, zu Hause wahlweise mit 250 ml Halbfettmilch (≈+120 kcal). Einer pro Tag, nicht beide. 5 Min quellen lassen und nochmals schütteln.<br>Ohne Whey: Protein ist mit den Hauptmahlzeiten gedeckt. Kreatin nur morgens.<br>Stufe 2: 80 g Oats (≈" + shakeK(STUFEN[2].abend) + " kcal) · Stufe 3: 120 g (≈" + shakeK(STUFEN[3].abend) + " kcal) · Stufe 4: 150 g + 250 ml Halbfettmilch (≈" + shakeK(STUFEN[4].abend) + " kcal).<br><span class=\"note\">Flüssig sättigt am wenigsten. Um 16:00 stört er weder das Abendessen noch den Schlaf.</span>" },
     { id: "T", title: "T · Hauptmahlzeit (2× täglich)", meta: "Mittag " + MEALS[mealFor(k, "T1")].short + " · Abend " + MEALS[mealFor(k, "T2")].short, on: true,
       body: "Zwei Hauptmahlzeiten pro Tag, ≥4 h Abstand. Heute: Mittag " + esc(mealInfo(mealFor(k, "T1"), n, k).name) + " (≈" + fmtK(mealInfo(mealFor(k, "T1"), n, k).kcal) + " kcal), Abend " + esc(mealInfo(mealFor(k, "T2"), n, k).name) + " (≈" + fmtK(mealInfo(mealFor(k, "T2"), n, k).kcal) + " kcal). Was du gegessen hast, tippst du oben bei «Heute gegessen» oder auf «Heute» an. Den Plan wählst du unten bei «Hauptmahlzeiten»." },
     { id: "S", title: "S · Energie-Snack", meta: "≈355 kcal · 8 g P", on: p.mods.indexOf("S") >= 0, phase: sReserve(k) ? "heute Reserve" : "nur Aufbau",
@@ -5201,12 +5262,13 @@ function vFood() {
     ${eatCard}
     <div class="card">
       <div class="row"><span class="chip blue">${esc(phaseLabel(p))}</span><div class="grow"></div><b style="font-size:15px">${esc(phaseKcal(k))}</b></div>
-      <div class="note">Tages-Set: ${setTxt}${isBulk && n.abend ? " + A" : ""} · ${n.eat === "full" ? "jeden Tag gleich" : "Ruhetag: Shake ohne Oats"} · ${esc(p.protein)} — abhaken oben oder auf «Heute».</div>
+      ${p.id !== "bulk" && p.desc ? `<div class="note">${gx(p.desc)}</div>${p.rule ? `<div class="note">${gx(p.rule)}</div>` : ""}` : ""}
+      <div class="note">Tages-Set: ${setTxt}${n.abend ? " + A" : ""} · ${n.eat === "full" || n.daily ? "jeden Tag gleich" : "Ruhetag: Shake ohne Oats"} · ${esc(p.protein)} — abhaken oben oder auf «Heute».</div>
       ${isBulk ? `<div style="${LBL};margin-top:14px">Stufe</div>
       <div class="seg" style="margin:6px 0 0">${[1, 2, 3, 4].map(s => `<button class="${st === s ? "on" : ""}" data-stufe="${s}">${s}</button>`).join("")}</div>
       <div class="note">${esc(STUFEN_TABLE.find(r => r[0] === "bulk" + st)[1])}: ${esc(STUFEN_TABLE.find(r => r[0] === "bulk" + st)[2])}</div>
-      <div class="note">${gx(GOALS[goalMode()].rule || p.rule)}</div>
-      <div style="${LBL};margin-top:16px">Ziel bis zum Polish-Cut</div>
+      ` : ""}${p.id === "bulk" ? `<div class="note">${gx(GOALS[goalMode()].rule || p.rule)}</div>
+      <div style="${LBL};margin-top:16px">Ziel im Aufbau</div>
       <div class="seg" style="margin:6px 0 0">${[["aufbau", "Aufbau · +0.2–0.3"], ["recomp", "Recomp · halten"]].map(g => `<button class="${goalMode() === g[0] ? "on" : ""}" data-goal="${g[0]}">${g[1]}</button>`).join("")}</div>
       <div class="note">${gx(GOALS[goalMode()].note)}</div>` : ""}
     </div>
@@ -5214,13 +5276,13 @@ function vFood() {
     <h2 class="sec">Die Module</h2>
     ${modCards}
 
-    <h2 class="sec">Hauptmahlzeiten</h2>
+    <h2 class="sec">Hauptmahlzeiten${kleinTag(k) ? " · kleine Teller" : ""}</h2>
     <div class="card">
       ${[["T1", "Mittag"], ["T2", "Abend"]].map(sl => `<div style="${LBL};margin-top:${sl[0] === "T1" ? 0 : 14}px">Standard ${sl[1]}</div>
       <div class="seg" style="margin:6px 0 0;${pickGrid(MEAL_PICK.length)}">${MEAL_PICK.map((id, i) => `<button class="${S.mealDef[sl[0]] === id ? "on" : ""}" data-mdef="${sl[0]}|${id}" style="${pickSpan(i, MEAL_PICK.length)}">${esc(MEALS[id].short)}</button>`).join("")}</div>`).join("")}
       <div class="note">Der Plan für jeden Tag ab heute. Was du wirklich gegessen hast, tippst du oben an. Schon eingetragene Tage behalten ihre Mahlzeit.</div>
     </div>
-    ${MEAL_PICK.map(id => { const mi = mealInfo(id, n), M = MEALS[id]; return `<button class="card" data-mrec="${id}" style="display:block;width:100%;text-align:left">
+    ${MEAL_PICK.map(id => { const M = mealM(id), mi = M; return `<button class="card" data-mrec="${id}" style="display:block;width:100%;text-align:left">
       <div class="row"><div class="grow"><b style="font-size:15px">${esc(M.full)}</b>
         <div style="font-size:13px;color:var(--muted);margin-top:2px">≈${fmtK(mi.kcal)} kcal · ${mi.p} g P${M.kh ? " · " + M.kh + " g KH · " + M.f + " g F · " + M.bs + " g Ballaststoffe" : ""}</div>
         <div style="font-size:13px;color:var(--muted)">${M.portions} ${M.portions === 1 ? "Portion" : "Portionen"} · ${esc(M.time)} · ${M.typ === "kalt" ? "❄️ kalt" : "🔥 warm"}</div></div>
@@ -5235,7 +5297,7 @@ function vFood() {
 
     <h2 class="sec">Phasen & Stufen</h2>
     <div class="card">${stufenRows}
-      <div class="note">${gx("Aufbau: jeder Tag gleich, auch der Ruhetag. Cut: am Ruhetag ohne Oats, ≈370 kcal weniger. Stufe wechseln nur nach Stufenregel.")}</div></div>
+      <div class="note">${gx("Jeder Tag gleich, auch der Ruhetag. Im Cut sind nur die Teller kleiner. Die Stufen gelten wieder ab 01.02., wechseln nur nach Stufenregel.")}</div></div>
 
     <h2 class="sec">Timing</h2>
     <div class="card">${TIMING.map(r => `<div class="kv"><span class="k">${esc(r[0])}</span><span class="v" style="font-weight:500;font-size:13.5px;max-width:62%;text-align:left">${gx(r[1])}</span></div>`).join("")}</div>
@@ -5408,13 +5470,14 @@ function vProg() {
   let rateHint = "";
   const pr = rateFor(p);
   if (d != null && pr) {
-    const lo = Math.min(...pr), hi = Math.max(...pr), rc = p.id === "bulk" && goalMode() === "recomp", ab = p.id === "bulk" && !rc;
+    const lo = Math.min(...pr), hi = Math.max(...pr), rc = p.id === "bulk" && goalMode() === "recomp", ab = p.id === "bulk" && !rc, cut = hi < 0;
     const loT = ab ? 0.15 : lo - 0.15, hiT = ab ? 0.4 : hi + 0.15;   // Aufbau: Stufenregel seit 27.12. (unter +0.15 / über +0.4)
-    if (d < loT) rateHint = rc ? "Du nimmst ab — im Recomp nicht das Ziel. Mehr essen: siehe «Energie diese Woche» auf Heute. Hält es 2 Wochen an: eine Stufe hoch." : ab ? "Unter +0.15 kg/Wo — hält das 2 Wochen an: eine Stufe hoch (Ernährung → Stufe" + (curStufe() < STUFE_MAX ? " " + (curStufe() + 1) : "") + ")." : "Schneller als geplant — >0.8 kg/Wo wäre +150 kcal.";
-    else if (d > hiT) rateHint = rc ? "Schneller als Recomp-Tempo — hält das 2 Wochen an: eine Stufe zurück." : ab ? "Über +0.4 kg/Wo — eine Stufe zurück." : "Zu langsam — nach 2 Wochen unter 0.3 kg/Wo: Reis 1.5 → 1.25 Tassen.";
+    if (d < loT) rateHint = rc ? "Du nimmst ab — im Recomp nicht das Ziel. Mehr essen: siehe «Energie diese Woche» auf Heute. Hält es 2 Wochen an: eine Stufe hoch." : ab ? "Unter +0.15 kg/Wo — hält das 2 Wochen an: eine Stufe hoch (Ernährung → Stufe" + (curStufe() < STUFE_MAX ? " " + (curStufe() + 1) : "") + ")." : cut ? "Schneller als geplant. Ab Woche 2 mehr als 0.8 kg/Wo: bei einer Mahlzeit wieder 150 g Reis (+140 kcal)." : "Du verlierst Gewicht: eine Stufe hoch.";
+    else if (d > hiT) rateHint = rc ? "Schneller als Recomp-Tempo — hält das 2 Wochen an: eine Stufe zurück." : ab ? "Über +0.4 kg/Wo — eine Stufe zurück." : cut ? "Langsamer als geplant. Hält es 2 Wochen an: im Sonntags-Check-in anpassen." : "Schneller als geplant: eine Stufe zurück.";
     else if (ab && d < lo) rateHint = "Knapp unter dem Korridor (" + fmtRate(pr) + " kg/Wo) — noch kein Grund für eine neue Stufe.";
     else rateHint = "Im Zielkorridor (" + fmtRate(pr) + " kg/Wo) — weiter so.";
-    if (inTest(k)) rateHint = "Testphase bis 17.01.: Stufe nicht wechseln, jeden Tag gleich viel essen. Ausgewertet wird am Schluss.";
+    if (inTest(k)) rateHint = "Testphase: jeden Tag gleich viel essen.";
+    if (p.id === "mini" && diffDays(p.from, k) < 10) rateHint = "Erste Woche im Mini-Cut: Ein Teil ist Wasser. Das Tempo zählt ab der 2. Woche.";
     if (p.id === "bulk" && diffDays(p.from, k) < 21) rateHint = "Erste 3 Wochen nach dem Cut: +1–1.5 kg sind Glykogen und Wasser, kein Fett. Die Stufenregel greift erst danach. " + rateHint;
   }
 
@@ -5511,7 +5574,7 @@ function drawChart() {
     if (p0.to < from || p0.from > k) return;
     const inPhase = keys.filter(x => x >= p0.from && x <= p0.to);
     let startW = p0.startW;
-    if (inPhase.length) startW = S.w[inPhase[0]];
+    if (inPhase.length) startW = p0.from >= "2027-01-01" ? weightAvg(inPhase[0], 7) : S.w[inPhase[0]];   // ab 2027 vom 7-Tage-Ø aus, nicht vom Tageswert
     else if (startW == null) return;
     const anchor = inPhase.length ? inPhase[0] : p0.from;
     // Neues Tempo seit 27.12.2026: Das Band davor behält +0.3–0.35, ab dann läuft es vom 7-Tage-Ø 97.7 kg weiter
@@ -5618,7 +5681,7 @@ function openMenu(n) {
 
 /* ---------- Hauptmahlzeiten: wechseln und Rezept ---------- */
 function openMeal(id) {
-  const n = nutFor(todayKey()), M = MEALS[id] || MEALS.topf, mi = mealInfo(id, n);
+  const n = nutFor(todayKey()), M = mealM(id), mi = mealInfo(id, n, todayKey());
   const ing = id === "topf" ? potList(n) : M.ing, steps = id === "topf" ? null : M.steps, tips = id === "topf" ? POT.notes : M.tips;
   const macro = M.kh ? `<div class="card" style="padding:10px 16px">${[["kcal", fmtK(M.kcal)], ["Protein", M.p + " g"], ["Kohlenhydrate", M.kh + " g"], ["Fett", M.f + " g"], ["Ballaststoffe", M.bs + " g"]].map(x => `<div class="kv"><span class="k">${x[0]}</span><span class="v">${x[1]}</span></div>`).join("")}<div class="note">Pro Portion.${M.weigh ? " " + esc(M.weigh) : ""}</div></div>` : "";
   openSheet(`
@@ -5744,18 +5807,19 @@ function buildExport() {
   const a7 = weightAvg(k, 7), prev7 = weightAvg(addDays(k, -7), 7);
   const lines = [];
   lines.push("WOCHEN-REVIEW KW" + isoWeek(k) + " (" + fmtDate(ws.mon) + "–" + fmtDate(addDays(ws.mon, 6)) + ")");
-  lines.push("Phase: " + phaseLabel(p) + ", Woche " + phaseWeek(k, p) + (p.id === "bulk" ? " · Stufe " + curStufe() : "") + (isSetupWeek(k) ? " (Einstellwoche)" : isDeloadWeek(k) ? " (Deload)" : ""));
+  lines.push("Phase: " + phaseLabel(p) + ", Woche " + phaseWeek(k, p) + (isAuf(p) ? " · Stufe " + curStufe() : "") + (isSetupWeek(k) ? " (Einstellwoche)" : isDeloadWeek(k) ? " (Deload)" : ""));
   lines.push("Gewicht 7-Tage-Ø: " + (a7 ? fmt1(a7) + " kg" : "—") + (prev7 ? " (Vorwoche " + fmt1(prev7) + ", Δ " + (a7 - prev7 > 0 ? "+" : "") + fmt1(a7 - prev7) + ")" : "") + " · Einträge " + ws.wDays + "/7");
   const waistK = Object.keys(S.waist).sort().filter(x => x >= ws.mon && x <= addDays(ws.mon, 6));
   lines.push("Taille: " + (waistK.length ? fmt1(S.waist[waistK[waistK.length - 1]]) + " cm" : "—"));
   lines.push("Trainings: " + ws.trainDone + "/" + ws.trainTarget + (ws.bonus ? " + " + ws.bonus + " Oberkörper C" : "") + " · Module: " + (ws.modPct != null ? ws.modPct + " % (" + ws.modHit + "/" + ws.modTot + ")" : "—"));
+  if (kleinTag(k)) lines.push("Plan: kleine Teller (110 g Reis / 130 g Pasta), 2 Shakes à 120 g Oats, ~3000 kcal");
   const mealTxt = sl => {
     const c = {}; let open = 0;
     ws.days.filter(d0 => d0 <= k).forEach(d0 => { if (!(S.mods[d0] && S.mods[d0][sl])) { open++; return; } const m = mealFor(d0, sl); c[m] = (c[m] || 0) + 1; });
     const ks = Object.keys(c);
     return (ks.length ? ks.map(m => MEALS[m].name + " " + c[m] + "×").join(", ") : "nichts eingetragen") + (open && ks.length ? " (" + open + "× nicht eingetragen)" : "");
   };
-  lines.push("Hauptmahlzeiten gegessen: Mittag " + mealTxt("T1") + " · Abend " + mealTxt("T2") + (p.id === "bulk" && sReserve(k) ? " · Snack S heute Reserve" : ""));
+  lines.push("Hauptmahlzeiten gegessen: Mittag " + mealTxt("T1") + " · Abend " + mealTxt("T2") + (isAuf(p) && sReserve(k) ? " · Snack S heute Reserve" : ""));
   lines.push("Schlaf: Ø " + (ws.sleepH ? fmt1(ws.sleepH) + " h" : "—") + (ws.sleepQ ? " · Qualität Ø " + fmt1(ws.sleepQ) + "/5" : ""));
   lines.push("Schritte: Ø " + (ws.steps ? Math.round(ws.steps) : "—") + " · NSDR: " + ws.nsdr + " · Sauna: " + ws.sauna + "×");
   lines.push("Velo: " + ws.velo + "×" + (ws.veloLong ? " (davon " + ws.veloLong + " lang)" : "") + " · Schwimmen: " + ws.swim + "×");
